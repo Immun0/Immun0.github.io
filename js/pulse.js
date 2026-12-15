@@ -14,13 +14,18 @@
    Each page stops counting at 30 minutes. Automated browsers
    (navigator.webdriver) send nothing. engagement_total goes once, on
    pagehide. Event names are unchanged; every event carries
-   pulse_version: 2 so old and new data can be told apart in Analytics. */
+   pulse_version: 2 so old and new data can be told apart in Analytics.
+
+   Key events (added 2026-12-15): read_3min, once, at 3 attended minutes on
+   a page; deck_open, once, when the reader clicks into an embedded frame;
+   guide_open, on the main page only, a click into any page of this site. */
 (function () {
   if (typeof gtag !== 'function' || navigator.webdriver) return;
 
   var PULSE = 30;          // seconds per tick
   var IDLE = 120;          // seconds of no activity before ticks stop counting
   var CAP = 30 * 60;       // most seconds counted on one page
+  var READ = 180;          // attended seconds that count as a real read
 
   var seconds = 0;
   var lastActive = Date.now();
@@ -47,7 +52,37 @@
       page_title: document.title,
       pulse_version: 2
     });
+    if (seconds === READ) {
+      gtag('event', 'read_3min', { page_title: document.title, pulse_version: 2 });
+    }
     if (seconds >= CAP) stop();
+  }
+
+  // A reader who clicks into an embedded deck (Canva) or animation moves
+  // focus into the frame; Analytics cannot see inside it, so say so once.
+  var deckSent = false;
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (deckSent || !inFrame()) return;
+      deckSent = true;
+      active();
+      gtag('event', 'deck_open', { page_title: document.title, pulse_version: 2 });
+    }, 0);
+  });
+
+  // On the main page, a click into any guide on this site.
+  var path = location.pathname.replace(/index\.html$/, '');
+  if (path === '/') {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.host !== location.host) return;
+      if (a.pathname.replace(/index\.html$/, '') === path) return; // same page
+      gtag('event', 'guide_open', {
+        link_url: a.pathname,
+        link_text: (a.textContent || '').trim().slice(0, 100),
+        transport_type: 'beacon'
+      });
+    });
   }
 
   function start() {

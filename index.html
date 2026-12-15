@@ -20,16 +20,7 @@
     gtag('js', new Date());
     gtag('config', 'G-L0R9PC0Y3Y');
   </script>
-  <script>
-    (function() {
-      var s=0,p=30,t=null;
-      function on(){if(t)return;t=setInterval(function(){s+=p;gtag('event','engagement_pulse',{seconds_on_page:s,page_title:document.title});},p*1000);}
-      function off(){if(t){clearInterval(t);t=null;}}
-      document.addEventListener('visibilitychange',function(){document.hidden?off():on();});
-      window.addEventListener('beforeunload',function(){if(s>0)gtag('event','engagement_total',{total_seconds:s,page_title:document.title});});
-      on();
-    })();
-  </script>
+  <script defer src="js/pulse.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">

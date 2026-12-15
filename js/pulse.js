@@ -18,7 +18,9 @@
 
    Key events (added 2026-12-15): read_3min, once, at 3 attended minutes on
    a page; deck_open, once, when the reader clicks into an embedded frame;
-   guide_open, on the main page only, a click into any page of this site. */
+   guide_open, on the main page only, a click into any page of this site;
+   fundamentals_end, once, at 90% scrolled on Fundamentals of Flow Cytometry.
+   All four are marked as key events in Analytics (property cytometry github). */
 (function () {
   if (typeof gtag !== 'function' || navigator.webdriver) return;
 
@@ -69,6 +71,20 @@
       gtag('event', 'deck_open', { page_title: document.title, pulse_version: 2 });
     }, 0);
   });
+
+  // Fundamentals of Flow Cytometry, the page readers stay longest on:
+  // once, when the reader gets 90% of the way down.
+  if (/\/Fundamentals_of_Flow_Cytometry\.html$/.test(location.pathname)) {
+    var endSent = false;
+    window.addEventListener('scroll', function () {
+      if (endSent) return;
+      var el = document.documentElement;
+      var seen = (window.scrollY + window.innerHeight) / el.scrollHeight;
+      if (seen < 0.9) return;
+      endSent = true;
+      gtag('event', 'fundamentals_end', { page_title: document.title, pulse_version: 2 });
+    }, { passive: true });
+  }
 
   // On the main page, a click into any guide on this site.
   var path = location.pathname.replace(/index\.html$/, '');

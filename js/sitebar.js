@@ -70,6 +70,33 @@
 
     document.body.insertBefore(bar, document.body.firstChild);
 
+    // Impress decks: Chrome hit-tests the 3D-transformed slides before anything
+    // drawn over them, so a click on a bar link, or on the deck's own back,
+    // forward or slide-list controls, lands on the slide. Route those by position.
+    if (document.getElementById('impress')) {
+      window.addEventListener('click', function (e) {
+        var targets = bar.querySelectorAll('a');
+        var tools = document.querySelectorAll('#impress-toolbar button, #impress-toolbar select');
+        targets = Array.prototype.slice.call(targets).concat(Array.prototype.slice.call(tools));
+        for (var k = 0; k < targets.length; k++) {
+          var t = targets[k];
+          if (t === e.target || t.contains(e.target)) return;
+          var r = t.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right &&
+              e.clientY >= r.top && e.clientY <= r.bottom) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (t.tagName === 'A') window.top.location.href = t.href;
+            else if (t.tagName === 'SELECT') {
+              t.focus();
+              if (t.showPicker) { try { t.showPicker(); } catch (err) {} }
+            } else t.click();
+            return;
+          }
+        }
+      }, true);
+    }
+
     // The animation panels pin a round logo to the top left; drop it below the bar.
     var badges = document.querySelectorAll('.brand-badge');
     for (var j = 0; j < badges.length; j++) {

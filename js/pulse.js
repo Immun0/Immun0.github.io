@@ -77,11 +77,17 @@
   // It is an Impress.js deck: the page does not scroll, slides change.
   if (/\/Fundamentals_of_Flow_Cytometry\.html$/.test(location.pathname)) {
     var endSent = false;
-    document.addEventListener('impress:stepenter', function (e) {
-      if (endSent || !e.target || e.target.id !== 'SUMMARY') return;
+    var sendEnd = function () {
+      if (endSent) return;
       endSent = true;
       gtag('event', 'fundamentals_end', { page_title: document.title, pulse_version: 2 });
+    };
+    document.addEventListener('impress:stepenter', function (e) {
+      if (e.target && e.target.id === 'SUMMARY') sendEnd();
     });
+    // A direct link can land on SUMMARY before this script has loaded.
+    var summary = document.getElementById('SUMMARY');
+    if (summary && summary.classList.contains('present')) sendEnd();
   }
 
   // On the main page, a click into any guide on this site.

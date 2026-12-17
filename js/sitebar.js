@@ -36,7 +36,11 @@
     'overflow-x:auto;white-space:nowrap;box-sizing:border-box}' +
     '.cp-bar a{display:flex;align-items:center;gap:8px;height:100%;padding:0 14px;' +
     'font-size:13px;font-weight:500;color:#64748B;text-decoration:none;' +
-    'border-bottom:2px solid transparent;box-sizing:border-box}' +
+    'border-bottom:2px solid transparent;box-sizing:border-box;' +
+    // The Impress decks style every <a> as a grey button; undo that here.
+    'background:none;text-shadow:none;border-radius:0;border-top:0;border-left:0;' +
+    'border-right:0;transition:none;transform:none}' +
+    '.cp-bar a:hover,.cp-bar a:focus{background:none;text-shadow:none;transform:none}' +
     '.cp-bar a:hover{color:#1B3A70}' +
     '.cp-bar a.cp-active{color:#1B3A70;border-bottom-color:#4ABCCC}' +
     '.cp-bar a.cp-home{padding-left:0;margin-right:8px;font-weight:600;color:#1B3A70}' +

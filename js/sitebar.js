@@ -41,7 +41,15 @@
     '.cp-bar a.cp-active{color:#1B3A70;border-bottom-color:#4ABCCC}' +
     '.cp-bar a.cp-home{padding-left:0;margin-right:8px;font-weight:600;color:#1B3A70}' +
     '.cp-bar img{width:24px;height:24px}' +
-    '.cp-bar .cp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}';
+    '.cp-bar .cp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}' +
+    // Phones: the six links do not fit in one row, so the name drops to the
+    // logo alone and the sections wrap onto a second row instead of running
+    // off the right edge.
+    '@media (max-width:640px){' +
+    '.cp-bar{flex-wrap:wrap;height:auto;padding:4px 10px;overflow:visible;white-space:normal}' +
+    '.cp-bar a{height:32px;padding:0 7px;font-size:12px;gap:5px;white-space:nowrap}' +
+    '.cp-bar a.cp-home{margin-right:2px}' +
+    '.cp-bar .cp-name{display:none}}';
 
   function build() {
     var style = document.createElement('style');
@@ -56,7 +64,7 @@
     home.className = 'cp-home';
     home.href = base;
     home.target = '_top';
-    home.innerHTML = '<img src="' + base + 'Images/favicon.png" alt="">Core Principles';
+    home.innerHTML = '<img src="' + base + 'Images/favicon.png" alt="Core Principles"><span class="cp-name">Core Principles</span>';
     bar.appendChild(home);
 
     sections.forEach(function (s) {

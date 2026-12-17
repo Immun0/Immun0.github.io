@@ -40,5 +40,171 @@
 <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGViiRmkmc&#x2F;ycrmwGc-8nS3AY6drrANPw&#x2F;view?utm_content=DAGViiRmkmc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Practically... Titratio ns</a> by Damian Carragher
 
 <p class="deck-summary" style="max-width: 56em; line-height: 1.5; margin-top: 1em;">This deck walks through an antibody titration from start to finish. It covers why titration matters: better data, more consistency and less money spent. It then covers when to titrate and the three ways antibodies bind cells. Then it runs a real titration: a PE antibody on PBMCs, 14 doubling dilutions, acquired on the OHRI Fortessa and analysed in FlowJo. It closes by comparing separating titre, signal to noise, stain index and separation index for choosing the best dilution.</p>
+<details class="deck-text" style="max-width: 56em; line-height: 1.5; margin-top: 1em;">
+<summary>Read the slides as text</summary>
+<p>Practically... Titration</p>
+<p>In flow cytometry:</p>
+<p>What is Titration?</p>
+<p>"The method of determining the appropriate amount AND concentration of antibody that maximises the differences between signal from the positive and negative populations, while simultaneously minimising the signal from the negative population (including background)"</p>
+<p>"Zero"</p>
+<p>Better Data</p>
+<p>More Consistency</p>
+<p>Save Money</p>
+<p>Why Titrate?</p>
+<p>When should you titrate?</p>
+<p>New assay/Panel</p>
+<p>New antibody lots</p>
+<p>New protocol</p>
+<p>New conjugate?</p>
+<p>Abnormal data</p>
+<p>Storage issues</p>
+<p>Antibodies</p>
+<p>Highly Specific</p>
+<p>Easy to use</p>
+<p>Why we need to titrate</p>
+<p>BUT...</p>
+<p>The Problem with Antibodies</p>
+<p>different fluorophores</p>
+<p>Different Clones</p>
+<p>different lots</p>
+<p>cross reactivity</p>
+<p>Reversibly</p>
+<p>weakly</p>
+<p>in equilibrium</p>
+<p>How antibodies bind</p>
+<p>The Anatomy of an Antibody</p>
+<p>Fc Receptor</p>
+<p>Hinge</p>
+<p>Heavy Chain</p>
+<p>Light Chain</p>
+<p>Antigen Binding Site</p>
+<p>1. Specific Antigen Binding</p>
+<p>Specific!</p>
+<p>Binding via antigen binding site</p>
+<p>The Binding we want!</p>
+<p>Enhance with titration</p>
+<p>2. Specific Fc Receptor Binding</p>
+<p>Specific!</p>
+<p>Undesirable</p>
+<p>Mitigate with Fc Block</p>
+<p>3. Non-Specific binding via the antibody binding site Not Specific</p>
+<p>undesirable</p>
+<p>Mitigate with Titration</p>
+<p>Antibody Equilibrium - Too Much or Too Little?</p>
+<p>How does too much or too little antibody affect your data?</p>
+<p>Let's See</p>
+<p>Antibody - Just Right</p>
+<p>Counts</p>
+<p>Fluorescence</p>
+<p>Antibody - Too Little</p>
+<p>Antibody - Too Much</p>
+<p>Prep</p>
+<p>Labwork</p>
+<p>Acquisition</p>
+<p>Analysis</p>
+<p>The Steps of Titration</p>
+<p>match multicolour staining conditions as closely as possible(fix, perm, temperature,Volume, no. of cells)</p>
+<p>Positive and Negative Populations</p>
+<p>We measure the best titration by the effects on Positive and Negative Populations</p>
+<p>Well-made(Viable, Low-Debris)</p>
+<p>What sample should I stain?</p>
+<p>At least 4-6 Doubling Dilutions</p>
+<p>We need to be able to see the lowest dilution needed to reach maximal staining. Fixed Staining volume</p>
+<p>Small volume(50ul) reduces the time to equilibrium</p>
+<p>Start with 1-2x Manufacturer's recommended</p>
+<p>Manufacturer's often recommend too much, calculate the concentration or dilution used</p>
+<p>What dilutions to use</p>
+<p>Let's actually do a titration</p>
+<p>How it works... Practically</p>
+<p>The Antibodies</p>
+<p>1 Bright Fluorophore PE</p>
+<p>Manufacturer recommends 5ul per test</p>
+<p>Cells</p>
+<p>PBMCs</p>
+<p>500,000 per dilution</p>
+<p>Dilutions14 doubling dilutions + Unstained20ul, 10ul, 5ul, 2.5ul, 1.25ul, 0.625ul, 0.3125ul, 0.156ul, 0.078ul, 0.0391ul, 0.02ul</p>
+<p>What are we staining and why?</p>
+<p>Staining Volume50ul</p>
+<p>Incubation Time30 mins 4 degrees</p>
+<p>The Acquisition- OHRI Fortessa</p>
+<p>Set Voltages/Gains</p>
+<p>Set voltages between 300 and 800 volts</p>
+<p>Use CST settings as minimum</p>
+<p>reduce voltage if data off scale</p>
+<p>Acquisition settings</p>
+<p>Collect 30,000 cells</p>
+<p>Aim for &gt;1000 positive cells</p>
+<p>More if possible</p>
+<p>In FlowJO</p>
+<p>Add all of your files to a group in a workspace</p>
+<p>File Menu</p>
+<p>Select Export/concatenate group</p>
+<p>Analysis - Concatenate your files</p>
+<p>Analysis - Concatenation</p>
+<p>In FlowJO Make sure the concatenate button is activated</p>
+<p>Choose if you want all events or not</p>
+<p>Click concatenate Click to add to new workspace Click Close</p>
+<p>In FlowJO</p>
+<p>Exclude confounding events as usual</p>
+<p>Analysis - Visualize and gate</p>
+<p>Analysis - Visualise the Titration</p>
+<p>Plot the Titration using Fluorophore versus "Sample ID"</p>
+<p>Analysis - Gate Pos and Neg</p>
+<p>Gate each population to allow for statistical analysis</p>
+<p>Use common sense checks</p>
+<p>check that populations are similar from dilution to dilution</p>
+<p>Make sure the staining pattern is as expected</p>
+<p>Analysis - Choose Best Titration: Separating Titre</p>
+<p>Separating titre is the Lowest possible dilution that allows complete identification of a population</p>
+<p>good for small panels with minimal spillover</p>
+<p>Very economical</p>
+<p>Analysis - Choose Best Titration:Calculation</p>
+<p>When Calculating the best titration we should account for 2-3 different ways the data can change</p>
+<p>The Median fluorescence intensity of the positive population</p>
+<p>The median fluorescence intensity of the negative population</p>
+<p>The spread of the negative population</p>
+<p>Analysis - Choose Best Titration Signal:Noise Ratio</p>
+<p>MFI</p>
+<p>positive</p>
+<p>negative</p>
+<p>Signal:Noise Ratio</p>
+<p>Simplest calculation</p>
+<p>Does not account for spreading of the negative population</p>
+<p>Analysis - Choose Best Titration Stain Index</p>
+<p>Stain Index:</p>
+<p>More Complexity</p>
+<p>accounts for spreading of the negative population</p>
+<p>2 * SD</p>
+<p>Analysis - Choose Best Titration Separation Index</p>
+<p>84th Percentile</p>
+<p>Separation Index:</p>
+<p>Most Complexity</p>
+<p>accounts for spreading of the negative population, weighted toward spread in the positive direction</p>
+<p>Analysis - Which calculation should you use?</p>
+<p>So which calculation is best?</p>
+<p>In this case all of the calculations picked the dilution 5</p>
+<p>In the majority of cases the calculations will pick the same titration</p>
+<p>For very large panels it's better to take some account of negative spread</p>
+<p>Analysis - Let's Review</p>
+<p>Manufacturer's often/always overestimate how much antibody you need</p>
+<p>Separating titre is the most economical way to use antibodies</p>
+<p>Finding the correct titre will enhance your data and make antibodies go further</p>
+<p>4-6 dilutions is probably the right number3 may not be enough!</p>
+<p>The larger the panel the more important titration becomes</p>
+<p>Background and negative spread becomes inevitable</p>
+<p>maximising pos/neg differences becomes crucial</p>
+<p>The</p>
+<p>Obviously 14 dilutions is excessive</p>
+<p>So what should you actually do?</p>
+<p>Summary</p>
+<p>A little time and effort will</p>
+<p>Save you money</p>
+<p>Make your antibodies go further</p>
+<p>enhance your data</p>
+<p>Thanks for listening</p>
+<p>We'd love to make this presentation better,If there's anything we could add or cover better, please let us know</p>
+<p>Titration is useful and simple!</p>
+<p>Summary</p>
+</details>
 </body>
 

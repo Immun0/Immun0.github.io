@@ -19,7 +19,7 @@
    Key events (added 2026-12-15): read_3min, once, at 3 attended minutes on
    a page; deck_open, once, when the reader clicks into an embedded frame;
    guide_open, on the main page only, a click into any page of this site;
-   fundamentals_end, once, at 90% scrolled on Fundamentals of Flow Cytometry.
+   fundamentals_end, once per page load, on reaching the SUMMARY slide of Fundamentals.
    All four are marked as key events in Analytics (property cytometry github). */
 (function () {
   if (typeof gtag !== 'function' || navigator.webdriver) return;
@@ -73,17 +73,15 @@
   });
 
   // Fundamentals of Flow Cytometry, the page readers stay longest on:
-  // once, when the reader gets 90% of the way down.
+  // once per page load, when the reader reaches the SUMMARY slide.
+  // It is an Impress.js deck: the page does not scroll, slides change.
   if (/\/Fundamentals_of_Flow_Cytometry\.html$/.test(location.pathname)) {
     var endSent = false;
-    window.addEventListener('scroll', function () {
-      if (endSent) return;
-      var el = document.documentElement;
-      var seen = (window.scrollY + window.innerHeight) / el.scrollHeight;
-      if (seen < 0.9) return;
+    document.addEventListener('impress:stepenter', function (e) {
+      if (endSent || !e.target || e.target.id !== 'SUMMARY') return;
       endSent = true;
       gtag('event', 'fundamentals_end', { page_title: document.title, pulse_version: 2 });
-    }, { passive: true });
+    });
   }
 
   // On the main page, a click into any guide on this site.

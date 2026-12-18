@@ -173,7 +173,9 @@
     var at = findPage();
     if (at >= 0) {
       var prev = series[at - 1], next = series[at + 1];
-      if (document.getElementById('impress')) {
+      // Slide decks (impress.js, and remark/xaringan with its #source) fill
+      // the screen, so a strip at the foot could never be reached.
+      if (document.getElementById('impress') || document.querySelector('textarea#source')) {
         var arrows = document.createElement('span');
         arrows.className = 'cp-arrows';
         if (prev) {
@@ -203,7 +205,9 @@
         strip.setAttribute('aria-label', 'Previous and next');
         if (prev) strip.appendChild(pageLink(prev, 'Previous', 'cp-prev'));
         if (next) strip.appendChild(pageLink(next, 'Next', 'cp-next'));
-        document.body.appendChild(strip);
+        // readthedown pages (the CyTOF guide) keep their text in #content,
+        // beside a fixed sidebar; put the strip there so it is not hidden.
+        (document.getElementById('content') || document.body).appendChild(strip);
       }
     }
 
@@ -234,6 +238,30 @@
           }
         }
       }, true);
+    }
+
+    // Remark (xaringan) decks: the slide area is the full window height, so
+    // the bar would push its bottom edge off screen. Shrink it by the bar.
+    if (document.querySelector('textarea#source')) {
+      var rs = document.createElement('style');
+      rs.textContent = '.remark-slides-area{height:calc(100% - ' + bar.offsetHeight + 'px)!important}';
+      document.head.appendChild(rs);
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    // readthedown pages: the fixed sidebar starts at the top of the window;
+    // start it below the bar instead.
+    var side = document.getElementById('sidebar');
+    if (side && getComputedStyle(side).position === 'fixed') {
+      side.style.top = bar.offsetHeight + 'px';
+      // Its body clips overflow, which stops a sticky bar sticking; pin it.
+      bar.style.position = 'fixed';
+      bar.style.left = '0';
+      bar.style.right = '0';
+      document.body.style.paddingTop = bar.offsetHeight + 'px';
+      // Sidebar links jump to headings; keep them clear of the bar.
+      document.documentElement.style.scrollPaddingTop = bar.offsetHeight + 'px';
+      document.body.style.scrollPaddingTop = bar.offsetHeight + 'px';
     }
 
     // The animation panels pin a round logo to the top left; drop it below the bar.

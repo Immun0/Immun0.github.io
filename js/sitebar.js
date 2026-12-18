@@ -29,6 +29,80 @@
     ['mass', 'Mass Cytometry', '#7CB26A']
   ];
 
+  // Previous and next: each section's pages in the order the main page lists
+  // them (index.html, #flow, #genomics, #about, #mass), with the card titles.
+  // A page walks only within its own section. Change both together.
+  var series = [
+    ['WhatIsFlowCytometry/index.html', 'What is Flow Cytometry?'],
+    ['Cytometry - A Guided Journey/index.html', 'Cytometry: A Guided Journey'],
+    ['Fundamentals_of_Flow_Cytometry.html', 'Fundamentals of Flow Cytometry'],
+    ['Practically/SamplePrep/index.html', 'Practically... Sample Preparation'],
+    ['Practically/Titrations/index.html', 'Practically... Titration'],
+    ['Practically/PanelDesign/index.html', 'Practically... Panel Design'],
+    ['Practically/Sorting/index.html', 'Practically... Sorting'],
+    ['Practically/Pitfalls/index.html', 'Practically... Pitfalls'],
+    ['Practically/Data Presentation/index.html', 'Practically... Data Presentation'],
+    ['FlowControls/index.html', 'Flow Cytometry Controls'],
+    ['FilterNotation/index.html', 'Reading Filter Notation'],
+    ['SamplePrepGuide/index.html', 'Sample Prep Decision Guide'],
+    ['FixAndPerm/index.html', 'Fixation and Permeabilisation'],
+    ['FluorochromeReference/index.html', 'Fluorochrome Brightness Reference'],
+    ['DataPlots/index.html', 'Data Plots and When to Use Them'],
+    ['Fluidics/index.html', 'Flow Cytometry Fluidics'],
+    ['FlowCytometryVisit/index.html', 'A First Look at Flow Cytometry'],
+    ['FlowJoTraining1.html', 'Introduction to FlowJo'],
+    ['FlowJoTraining2.html', 'High Parameter Analysis in FlowJo'],
+    null,
+    ['DNASequencing/index.html', 'DNA Sequencing: The Short and Long of It'],
+    ['SangerDecoded/index.html', 'Sanger Decoded'],
+    ['OmicsByDesign/index.html', 'Omics by Design'],
+    ['ASingularFocus/index.html', 'A Singular Focus'],
+    ['LongReads/index.html', 'Long Reads, Long Insights'],
+    ['HighSchoolVisit/index.html', 'Taking a Gene Out'],
+    ['InterrogatingDNA/index.html', 'Interrogating DNA'],
+    ['RNAFixation/index.html', 'RNA Fixation for Sequencing'],
+    ['IlluminaSequencing/index.html', 'How Illumina Sequencing Works'],
+    ['SangerSequencing/index.html', 'How Sanger Sequencing Works'],
+    ['NanoporeSequencing/index.html', 'How Nanopore Sequencing Works'],
+    ['SingleCell/index.html', 'How Droplet-based Single Cell RNA Sequencing Works'],
+    null,
+    ['StemCore/index.html', 'StemCore: An Introduction'],
+    ['Core Adverts/index.html', 'OHRI Core Facilities 2025'],
+    null,
+    ['How To CyToF - The OHRI guide to mass cytometry.html', 'The OHRI Guide to Mass Cytometry Projects'],
+    ['How_it_works_All_in_One_xaringan.html', 'How the Helios Works'],
+    ['Sample_Preparation_All_in_One_xaringan.html', 'Preparing Samples for the Helios'],
+    ['How-to_Pamphlets/Choosing Mass Cytometry Antibodies.html', 'Choosing Antibodies'],
+    ['How-to_Pamphlets/Planning Mass Cytometry Projects.html', 'Planning Your Project'],
+    ['How-to_Pamphlets/Preparing Mass Cytometry Samples.html', 'Preparing Your Samples'],
+    ['How-to_Pamphlets/Spotlight-on-Barcoding.html', 'Spotlight on Barcoding'],
+    ['How-to_Pamphlets/Gating Mass Cytometry Data.html', 'Gating Your Data'],
+    ['OHRI Research Day 2021/index.html', 'Mass Cytometry Service, Research Day 2021']
+  ];
+
+  // This page's place in the list, or -1.
+  function findPage() {
+    var here = location.href.split('#')[0].split('?')[0];
+    if (here.indexOf(base) !== 0) return -1;
+    var rel;
+    try { rel = decodeURIComponent(here.slice(base.length)); } catch (e) { return -1; }
+    if (rel === '' || /\/$/.test(rel)) rel += 'index.html';
+    for (var n = 0; n < series.length; n++) {
+      if (series[n] && series[n][0] === rel) return n;
+    }
+    return -1;
+  }
+
+  function pageLink(entry, label, cls) {
+    var a = document.createElement('a');
+    a.href = base + entry[0].split('/').map(encodeURIComponent).join('/');
+    a.target = '_top';
+    a.className = cls;
+    a.innerHTML = '<span class="cp-pn-label">' + label + '</span><span class="cp-pn-title"></span>';
+    a.lastChild.textContent = entry[1];
+    return a;
+  }
+
   var css =
     '.cp-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;' +
     'height:48px;padding:0 16px;background:#fff;border-bottom:1px solid #E0E5ED;' +
@@ -53,7 +127,22 @@
     '.cp-bar{flex-wrap:wrap;height:auto;padding:4px 10px;overflow:visible;white-space:normal}' +
     '.cp-bar a{height:32px;padding:0 7px;font-size:12px;gap:5px;white-space:nowrap}' +
     '.cp-bar a.cp-home{margin-right:2px}' +
-    '.cp-bar .cp-name{display:none}}';
+    '.cp-bar .cp-name{display:none}}' +
+    // Previous and next strip at the foot of the page.
+    '.cp-pn{display:flex;justify-content:space-between;gap:16px;max-width:960px;' +
+    'margin:40px auto 24px;padding:16px;border-top:1px solid #E0E5ED;box-sizing:border-box;' +
+    'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;clear:both}' +
+    '.cp-pn a{display:flex;flex-direction:column;gap:2px;max-width:45%;color:#1B3A70;' +
+    'text-decoration:none;font-size:15px;font-weight:600;line-height:1.3}' +
+    '.cp-pn a:hover .cp-pn-title{text-decoration:underline}' +
+    '.cp-pn .cp-next{margin-left:auto;text-align:right}' +
+    '.cp-pn .cp-pn-label{font-size:12px;font-weight:500;color:#64748B}' +
+    // On a slide deck the strip would sit under the deck, so the two links
+    // go at the right-hand end of the bar instead, as arrows.
+    '.cp-bar a.cp-arrow{padding:0 10px}' +
+    '.cp-bar .cp-arrows{display:flex;height:100%;margin-left:auto}' +
+    '@media (max-width:640px){.cp-pn{flex-direction:column}.cp-pn a{max-width:100%}' +
+    '.cp-bar .cp-arrows{height:32px}}';
 
   function build() {
     var style = document.createElement('style');
@@ -79,6 +168,44 @@
       a.innerHTML = '<span class="cp-dot" style="background:' + s[2] + '"></span>' + s[1];
       bar.appendChild(a);
     });
+
+    // Previous and next within this page's section.
+    var at = findPage();
+    if (at >= 0) {
+      var prev = series[at - 1], next = series[at + 1];
+      if (document.getElementById('impress')) {
+        var arrows = document.createElement('span');
+        arrows.className = 'cp-arrows';
+        if (prev) {
+          var pa = document.createElement('a');
+          pa.className = 'cp-arrow';
+          pa.href = base + prev[0].split('/').map(encodeURIComponent).join('/');
+          pa.target = '_top';
+          pa.title = 'Previous: ' + prev[1];
+          pa.setAttribute('aria-label', pa.title);
+          pa.textContent = '\u2039 Previous';
+          arrows.appendChild(pa);
+        }
+        if (next) {
+          var na = document.createElement('a');
+          na.className = 'cp-arrow';
+          na.href = base + next[0].split('/').map(encodeURIComponent).join('/');
+          na.target = '_top';
+          na.title = 'Next: ' + next[1];
+          na.setAttribute('aria-label', na.title);
+          na.textContent = 'Next \u203A';
+          arrows.appendChild(na);
+        }
+        if (prev || next) bar.appendChild(arrows);
+      } else if (prev || next) {
+        var strip = document.createElement('nav');
+        strip.className = 'cp-pn';
+        strip.setAttribute('aria-label', 'Previous and next');
+        if (prev) strip.appendChild(pageLink(prev, 'Previous', 'cp-prev'));
+        if (next) strip.appendChild(pageLink(next, 'Next', 'cp-next'));
+        document.body.appendChild(strip);
+      }
+    }
 
     document.body.insertBefore(bar, document.body.firstChild);
 

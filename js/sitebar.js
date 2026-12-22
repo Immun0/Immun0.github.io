@@ -264,6 +264,23 @@
       document.body.style.scrollPaddingTop = bar.offsetHeight + 'px';
     }
 
+    // The R course (gitbook layout) is one full-height box whose panes scroll
+    // inside it; take the bar's height off, again when the bar wraps.
+    var book = document.querySelector('.book.with-summary, .book > .book-summary');
+    if (book) {
+      book = book.closest('.book');
+      // Its toolbar (contents, search, text size) is pinned to the window top.
+      var bookCss = document.createElement('style');
+      document.head.appendChild(bookCss);
+      var fitBook = function () {
+        book.style.height = 'calc(100% - ' + bar.offsetHeight + 'px)';
+        bookCss.textContent = '.book .book-header.fixed,.book .book-body.fixed .book-header,' +
+          '.book.fixed .book-header{top:' + bar.offsetHeight + 'px!important}';
+      };
+      fitBook();
+      window.addEventListener('resize', fitBook);
+    }
+
     // The animation panels pin a round logo to the top left; drop it below the bar.
     var badges = document.querySelectorAll('.brand-badge');
     for (var j = 0; j < badges.length; j++) {

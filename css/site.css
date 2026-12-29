@@ -174,3 +174,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .set{font-size:31px;margin:34px 0 10px}.set:first-child{margin-top:0}
 .fr>a img{width:100%}
 .big+.ref,.ref.one+.pair{margin-top:34px}
+.white .wrap>.lead{margin-top:34px}
+.set+.it{margin-top:6px}.it+.ref{margin-top:26px}
+.more{margin-top:26px}.more a{font-weight:700;color:var(--cp-title);text-decoration:underline;text-underline-offset:4px}
+.or+.or{margin-top:4px!important}
+.row+.row{border-top:2px solid var(--cp-line)}

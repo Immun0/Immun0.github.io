@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Before You Start | A Quick Look at Your Sequencing Data</title>
+<meta name="author" content="Damian Carragher">
+<meta name="author" content="StemCore Laboratories">
+<meta name="author" content="Ottawa Hospital Research Institute">
+<meta name="description" content="Follow-along pages for getting a first look at your own FASTQ files in R, on a laptop, in minutes.">
+<meta name="generator" content="bookdown 0.37 with bs4_book()">
+<meta property="og:title" content="Before You Start | A Quick Look at Your Sequencing Data">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Follow-along pages for getting a first look at your own FASTQ files in R, on a laptop, in minutes.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Before You Start | A Quick Look at Your Sequencing Data">
+<meta name="twitter:description" content="Follow-along pages for getting a first look at your own FASTQ files in R, on a laptop, in minutes.">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.6.1/transition.js"></script><script src="libs/bs3compat-0.6.1/tabs.js"></script><script src="libs/bs3compat-0.6.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://core-principles.com/quick-look-genomics/index.html">
+<script defer src="../js/sitebar.js" data-section="genomics"></script>
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="First version, tested on one Mac">A Quick Look at Your Sequencing Data</a>:
+        <small class="text-muted">First version, tested on one Mac</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="active" href="index.html">Before You Start</a></li>
+<li><a class="" href="chapter-1---setting-up.html">Chapter 1 - Setting Up</a></li>
+<li><a class="" href="chapter-2---bulk-rna-seq-did-it-work.html">Chapter 2 - Bulk RNA-seq: Did It Work?</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><!--bookdown:title:end--><!--bookdown:title:start--><div id="before-you-start" class="section level1 unnumbered">
+<h1>Before You Start<a class="anchor" aria-label="anchor" href="#before-you-start"><i class="fas fa-link"></i></a>
+</h1>
+<p><strong>First version.</strong> The code has been run on one Mac with 24 GB of memory. We haven’t run the mouse version, and nothing has been tried on a Mac with 8 GB. Your timings may differ from ours.</p>
+<p>You’ve had your FASTQ files back from StemCore. They’re big, they’re unreadable, and the real analysis feels a long way off. These pages get you from those files to one or two plots that tell you whether your experiment worked. On a laptop. In minutes, not hours.</p>
+<div id="what-this-is" class="section level2" number="0.1">
+<h2>
+What This Is<a class="anchor" aria-label="anchor" href="#what-this-is"><i class="fas fa-link"></i></a>
+</h2>
+<p>A quick look. We take a small sample of your reads, about a million per sample, and put them through the simplest route that gives a meaningful picture. You run every step yourself. We explain why each step is there.</p>
+</div>
+<div id="what-this-isnt" class="section level2" number="0.2">
+<h2>
+What This Isn’t<a class="anchor" aria-label="anchor" href="#what-this-isnt"><i class="fas fa-link"></i></a>
+</h2>
+<p>It isn’t your analysis. A quick look can tell you that your replicates group together, or that a gene you expected to move has moved. It can’t give you a list of differentially expressed genes you’d publish, and it isn’t meant to.</p>
+<p>When you’re ready for the real thing, you’ll be in a much better place to talk to the bioinformatics core about it. You’ll know what your data looks like, and you’ll know the words.</p>
+</div>
+<div id="who-this-is-for" class="section level2" number="0.3">
+<h2>
+Who This Is For<a class="anchor" aria-label="anchor" href="#who-this-is-for"><i class="fas fa-link"></i></a>
+</h2>
+<p>Bench scientists who have never used R, or tried it once and bounced off. If you can copy a block of text and press Enter, you can do this.</p>
+</div>
+<div id="how-its-laid-out" class="section level2" number="0.4">
+<h2>
+How It’s Laid Out<a class="anchor" aria-label="anchor" href="#how-its-laid-out"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Setting up:</strong> install R, RStudio and the packages, once. The same install covers every later page.</li>
+<li>
+<strong>Bulk RNA-seq:</strong> a worked example on a small public dataset with a known answer, then the same steps for your own files.</li>
+</ol>
+<p>More library types will follow, ChIP-seq and CUT&amp;RUN next.</p>
+</div>
+<div id="which-computer" class="section level2" number="0.5">
+<h2>
+Which Computer<a class="anchor" aria-label="anchor" href="#which-computer"><i class="fas fa-link"></i></a>
+</h2>
+<p>These pages are written for a Mac with Apple silicon (M1 or later). Windows instructions will come later.</p>
+</div>
+<div id="a-note-on-code" class="section level2" number="0.6">
+<h2>
+A Note on Code<a class="anchor" aria-label="anchor" href="#a-note-on-code"><i class="fas fa-link"></i></a>
+</h2>
+<p>Every grey block is meant to be pasted into RStudio as it stands. Lines starting with <code>#</code> are notes to you, R ignores them. We’ve kept the code plain rather than clever, so you can see what each line does.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="empty"></div>
+<div class="next"><a href="chapter-1---setting-up.html">Chapter 1 - Setting Up</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#before-you-start">Before You Start</a></li>
+<li><a class="nav-link" href="#what-this-is">What This Is</a></li>
+<li><a class="nav-link" href="#what-this-isnt">What This Isn’t</a></li>
+<li><a class="nav-link" href="#who-this-is-for">Who This Is For</a></li>
+<li><a class="nav-link" href="#how-its-laid-out">How It’s Laid Out</a></li>
+<li><a class="nav-link" href="#which-computer">Which Computer</a></li>
+<li><a class="nav-link" href="#a-note-on-code">A Note on Code</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>A Quick Look at Your Sequencing Data</strong>: First version, tested on one Mac" was written by Damian Carragher, StemCore Laboratories, Ottawa Hospital Research Institute. Last revised 2026-12-29.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

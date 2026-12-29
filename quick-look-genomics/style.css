@@ -1,0 +1,36 @@
+p.caption {
+  color: #777;
+  margin-top: 10px;
+}
+p code {
+  white-space: inherit;
+}
+pre {
+  word-break: normal;
+  word-wrap: normal;
+}
+pre code {
+  white-space: inherit;
+}
+
+/* Two-track chapter headings: quick "Essentials" vs "Deeper Dive" explanation.
+   Apply with the pandoc attribute syntax, e.g. ## The Essentials {.essentials} */
+.essentials {
+  color: red;
+}
+.deeper-dive {
+  color: #295D90;
+}
+
+/* Inline callouts within body text, cautions and strong recommendations.
+   Apply as a normal HTML class, e.g. <span class="warning">...</span> */
+.warning {
+  color: #2E7D32;
+}
+
+/* Core Principles site bar: 48px, stays in view (js/sitebar.js) */
+.sidebar-book,.sidebar-chapter{top:48px!important;max-height:calc(100vh - 48px)!important}
+html{scroll-padding-top:56px}
+/* This build puts the two track classes on the whole section, so their colours would turn
+   every paragraph red or blue. Plain text, as in the live cytometry course. */
+.section.essentials,.section.deeper-dive{color:inherit}

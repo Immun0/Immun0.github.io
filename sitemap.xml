@@ -320,4 +320,16 @@
     <loc>https://core-principles.com/PresentingData/index.html</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://core-principles.com/quick-look-genomics/index.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://core-principles.com/quick-look-genomics/chapter-1---setting-up.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://core-principles.com/quick-look-genomics/chapter-2---bulk-rna-seq-did-it-work.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

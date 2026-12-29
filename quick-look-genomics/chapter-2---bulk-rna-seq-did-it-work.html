@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 2 Chapter 2 - Bulk RNA-seq: Did It Work? | A Quick Look at Your Sequencing Data</title>
+<meta name="author" content="Damian Carragher">
+<meta name="author" content="StemCore Laboratories">
+<meta name="author" content="Ottawa Hospital Research Institute">
+<meta name="description" content="Go from bulk RNA-seq FASTQ files to a PCA plot and one gene you know, in R on a Mac, using a public dataset with a known answer.">
+<meta name="generator" content="bookdown 0.37 with bs4_book()">
+<meta property="og:title" content="Chapter 2 Chapter 2 - Bulk RNA-seq: Did It Work? | A Quick Look at Your Sequencing Data">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Go from bulk RNA-seq FASTQ files to a PCA plot and one gene you know, in R on a Mac, using a public dataset with a known answer.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 2 Chapter 2 - Bulk RNA-seq: Did It Work? | A Quick Look at Your Sequencing Data">
+<meta name="twitter:description" content="Go from bulk RNA-seq FASTQ files to a PCA plot and one gene you know, in R on a Mac, using a public dataset with a known answer.">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.6.1/transition.js"></script><script src="libs/bs3compat-0.6.1/tabs.js"></script><script src="libs/bs3compat-0.6.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://core-principles.com/quick-look-genomics/chapter-2---bulk-rna-seq-did-it-work.html">
+<script defer src="../js/sitebar.js" data-section="genomics"></script>
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="First version, tested on one Mac">A Quick Look at Your Sequencing Data</a>:
+        <small class="text-muted">First version, tested on one Mac</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Before You Start</a></li>
+<li><a class="" href="chapter-1---setting-up.html">Chapter 1 - Setting Up</a></li>
+<li><a class="active" href="chapter-2---bulk-rna-seq-did-it-work.html">Chapter 2 - Bulk RNA-seq: Did It Work?</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="chapter-2---bulk-rna-seq-did-it-work" class="section level1" number="2">
+<h1>
+Chapter 2 - Bulk RNA-seq: Did It Work?<a class="anchor" aria-label="anchor" href="#chapter-2---bulk-rna-seq-did-it-work"><i class="fas fa-link"></i></a>
+</h1>
+<div id="what-youll-end-up-with" class="section level2" number="2.1">
+<h2>
+<span class="header-section-number">2.1</span> What You’ll End Up With<a class="anchor" aria-label="anchor" href="#what-youll-end-up-with"><i class="fas fa-link"></i></a>
+</h2>
+<p>By the end of this page you’ll have made two plots, on your own laptop. Together they answer the first question everyone has about bulk RNA-seq: did it work?</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>A PCA plot:</strong> do samples that should be alike sit together, and do treated and untreated samples sit apart?</li>
+<li>
+<strong>One gene you know:</strong> has a gene you expected to move actually moved?</li>
+</ol>
+<p>Here’s what they look like when it worked, and when something has gone wrong. Both pictures come from the public example you’ll run below. Then you’ll run the same steps on your own files.</p>
+<div id="when-it-worked" class="section level3" number="2.1.1">
+<h3>
+<span class="header-section-number">2.1.1</span> When It Worked<a class="anchor" aria-label="anchor" href="#when-it-worked"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-figure"><img src="images/good-result.png" alt="PCA plot with the four treated samples on one side and the four untreated on the other, next to a plot of PER1 rising in each of four donors." width="100%"></div>
+<p><strong>Look for:</strong> on the left, the four treated samples (blue) sit on one side and the four untreated (grey) on the other. On the right, each donor’s line slopes up: PER1 goes up with treatment in every one.</p>
+</div>
+<div id="when-something-has-gone-wrong" class="section level3" number="2.1.2">
+<h3>
+<span class="header-section-number">2.1.2</span> When Something Has Gone Wrong<a class="anchor" aria-label="anchor" href="#when-something-has-gone-wrong"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-figure"><img src="images/bad-result.png" alt="The same two plots with two sample labels swapped: one blue point sits among the grey, one grey among the blue, and one donor's PER1 line slopes down." width="100%"></div>
+<p>This is the same data with two labels swapped on purpose, as if two tubes had been mixed up.</p>
+<p><strong>Look for:</strong> one blue point sitting among the grey ones, one grey point among the blue, and one donor whose line slopes down while the other three slope up. Samples that don’t fit their group are the pattern to notice. It might be a swap, a failed library, or a real difference. Either way, it’s the moment to talk to StemCore or the bioinformatics core, before anyone spends time on a full analysis.</p>
+</div>
+<div id="checking-your-own" class="section level3" number="2.1.3">
+<h3>
+<span class="header-section-number">2.1.3</span> Checking Your Own<a class="anchor" aria-label="anchor" href="#checking-your-own"><i class="fas fa-link"></i></a>
+</h3>
+<p>When you’ve made your two plots, put them next to these and ask:</p>
+<ul>
+<li>Do the samples that should be alike sit together?</li>
+<li>Does the gene you know move the way you expected, in every replicate?</li>
+</ul>
+<p>Two yeses mean the data is worth taking further. A no is worth a conversation, not a panic.</p>
+</div>
+<div id="handing-this-to-an-ai" class="section level3" number="2.1.4">
+<h3>
+<span class="header-section-number">2.1.4</span> Handing This to an AI<a class="anchor" aria-label="anchor" href="#handing-this-to-an-ai"><i class="fas fa-link"></i></a>
+</h3>
+<p>If you’d rather have an AI assistant help, give it this section and say: “I have bulk RNA-seq FASTQ files from [number] samples, [conditions]. I want a PCA plot and a plot of [gene] like the ones described here, made in R on a Mac, from a random million reads per sample.” Then check what it gives you against the two pictures above.</p>
+<p><strong>First version.</strong> Steps 1 to 8 have been run on one Mac (M5 Pro, 24 GB of memory), and the expected results below are what we saw there. The stricter download check in Step 3 was added after that run and has been tried on made-up files only. None of it has been tested on a smaller Mac, or by anyone new to R.</p>
+</div>
+</div>
+<div id="the-example-data" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> The Example Data<a class="anchor" aria-label="anchor" href="#the-example-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>Human airway smooth muscle cells from four donors, each grown with and without dexamethasone, a steroid, for 18 hours. That’s eight samples: four untreated, four treated. The study sequenced 75 bp paired-end reads on an Illumina HiSeq 2000 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4057123">Himes et al. 2014, PLoS One</a>).</p>
+<p><strong>Why this dataset:</strong> it’s small, it’s public, and the answer is known. The study confirmed by qPCR that dexamethasone switched up a handful of genes, PER1 among them. If our quick look works, PER1 should go up in every treated sample.</p>
+<p>It’s also the dataset behind Bioconductor’s <code>airway</code> package, so you’ll find it in many R tutorials once you go further.</p>
+</div>
+<div id="the-plan-and-why-its-small" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> The Plan, and Why It’s Small<a class="anchor" aria-label="anchor" href="#the-plan-and-why-its-small"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Full analysis</th>
+<th>This quick look</th>
+<th>Why</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Every read, often 20 to 40 million per sample</td>
+<td>The first million reads from read 1</td>
+<td>Minutes, not hours</td>
+</tr>
+<tr class="even">
+<td>Reads placed on the whole genome</td>
+<td>Reads matched to known RNA transcripts</td>
+<td>A small download, and nothing to build</td>
+</tr>
+<tr class="odd">
+<td>Statistics on every gene</td>
+<td>Two plots</td>
+<td>Enough to see whether it worked</td>
+</tr>
+</tbody>
+</table></div>
+<p>You need about 1.5 GB of free disk space for this page.</p>
+</div>
+<div id="the-essentials-1" class="section level2 essentials" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> The Essentials<a class="anchor" aria-label="anchor" href="#the-essentials-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Open your <code>quicklook</code> Project from Chapter 1 before you start. Paste each block into the Console in order.</p>
+<div id="step-1-load-the-packages" class="section level3" number="2.4.1">
+<h3>
+<span class="header-section-number">2.4.1</span> Step 1: Load the Packages<a class="anchor" aria-label="anchor" href="#step-1-load-the-packages"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">DESeq2</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ggplot2</span><span class="op">)</span>   <span class="co"># installed alongside DESeq2</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">3600</span><span class="op">)</span>   <span class="co"># give slow downloads an hour before R gives up</span></span>
+<span></span>
+<span><span class="va">kallisto</span> <span class="op">&lt;-</span> <span class="st">"kallisto/kallisto"</span>   <span class="co"># where Chapter 1 put the program</span></span></code></pre></div>
+</div>
+<div id="step-2-describe-the-samples" class="section level3" number="2.4.2">
+<h3>
+<span class="header-section-number">2.4.2</span> Step 2: Describe the Samples<a class="anchor" aria-label="anchor" href="#step-2-describe-the-samples"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> every later step needs to know which file is which sample, and which samples were treated. Writing it down once, in a table, means you never have to keep track in your head.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  run   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"SRR1039508"</span>, <span class="st">"SRR1039509"</span>, <span class="st">"SRR1039512"</span>, <span class="st">"SRR1039513"</span>,</span>
+<span>            <span class="st">"SRR1039516"</span>, <span class="st">"SRR1039517"</span>, <span class="st">"SRR1039520"</span>, <span class="st">"SRR1039521"</span><span class="op">)</span>,</span>
+<span>  donor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"N61311"</span>,  <span class="st">"N61311"</span>,  <span class="st">"N052611"</span>, <span class="st">"N052611"</span>,</span>
+<span>            <span class="st">"N080611"</span>, <span class="st">"N080611"</span>, <span class="st">"N061011"</span>, <span class="st">"N061011"</span><span class="op">)</span>,</span>
+<span>  dex   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"untreated"</span>, <span class="st">"dex"</span>, <span class="st">"untreated"</span>, <span class="st">"dex"</span>,</span>
+<span>            <span class="st">"untreated"</span>, <span class="st">"dex"</span>, <span class="st">"untreated"</span>, <span class="st">"dex"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Where each sample's read 1 file lives on the European Nucleotide Archive (ENA)</span></span>
+<span><span class="va">samples</span><span class="op">$</span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/008/SRR1039508/SRR1039508_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/009/SRR1039509/SRR1039509_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/002/SRR1039512/SRR1039512_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/003/SRR1039513/SRR1039513_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/006/SRR1039516/SRR1039516_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/007/SRR1039517/SRR1039517_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/000/SRR1039520/SRR1039520_1.fastq.gz"</span>,</span>
+<span>  <span class="st">"http://ftp.sra.ebi.ac.uk/vol1/fastq/SRR103/001/SRR1039521/SRR1039521_1.fastq.gz"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Names for the files we'll make</span></span>
+<span><span class="va">samples</span><span class="op">$</span><span class="va">fastq</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"data"</span>,    <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">run</span>, <span class="st">"_1M.fastq.gz"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">samples</span><span class="op">$</span><span class="va">out</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"results"</span>, <span class="va">samples</span><span class="op">$</span><span class="va">run</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">samples</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> a table of eight rows printed in the Console.</p>
+</div>
+<div id="step-3-fetch-a-million-reads-per-sample" class="section level3" number="2.4.3">
+<h3>
+<span class="header-section-number">2.4.3</span> Step 3: Fetch a Million Reads per Sample<a class="anchor" aria-label="anchor" href="#step-3-fetch-a-million-reads-per-sample"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> each full file is around a gigabyte or more. R reads the start of each file straight from the web and stops after a million reads, so you never download the rest.</p>
+<p>Each FASTQ read is four lines, so a million reads is four million lines.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># A read is four lines: @name, the bases, +, then one quality letter per base.</span></span>
+<span><span class="co"># This checks every read in the file has that shape, so a damaged download can't slip through.</span></span>
+<span><span class="va">looks_right</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">lines</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">lines</span><span class="op">)</span></span>
+<span>    <span class="va">n</span> <span class="op">==</span> <span class="fl">4e6</span> <span class="op">&amp;&amp;</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/startsWith.html">startsWith</a></span><span class="op">(</span><span class="va">lines</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">n</span>, <span class="fl">4</span><span class="op">)</span><span class="op">]</span>, <span class="st">"@"</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/startsWith.html">startsWith</a></span><span class="op">(</span><span class="va">lines</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">3</span>, <span class="va">n</span>, <span class="fl">4</span><span class="op">)</span><span class="op">]</span>, <span class="st">"+"</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"^[ACGTN]+$"</span>, <span class="va">lines</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">2</span>, <span class="va">n</span>, <span class="fl">4</span><span class="op">)</span><span class="op">]</span>, useBytes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html">nchar</a></span><span class="op">(</span><span class="va">lines</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">2</span>, <span class="va">n</span>, <span class="fl">4</span><span class="op">)</span><span class="op">]</span>, <span class="st">"bytes"</span><span class="op">)</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/nchar.html">nchar</a></span><span class="op">(</span><span class="va">lines</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">4</span>, <span class="va">n</span>, <span class="fl">4</span><span class="op">)</span><span class="op">]</span>, <span class="st">"bytes"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">samples</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html">file.exists</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">fastq</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu">looks_right</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">fastq</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="kw">next</span>                                        <span class="co"># already fetched and checked</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">attempt</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/message.html">message</a></span><span class="op">(</span><span class="st">"Fetching "</span>, <span class="va">samples</span><span class="op">$</span><span class="va">run</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="st">", attempt "</span>, <span class="va">attempt</span><span class="op">)</span></span>
+<span>    <span class="va">lines</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>      <span class="va">web</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/gzcon.html">gzcon</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/connections.html">url</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">url</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="st">"rb"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># open the web file, unzipping as we read</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="va">web</span>, n <span class="op">=</span> <span class="fl">4e6</span><span class="op">)</span>                   <span class="co"># one million reads = four million lines</span></span>
+<span>    <span class="op">}</span>, error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/try.html">try</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/connections.html">close</a></span><span class="op">(</span><span class="va">web</span><span class="op">)</span>, silent <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>    <span class="kw">if</span> <span class="op">(</span><span class="fu">looks_right</span><span class="op">(</span><span class="va">lines</span><span class="op">)</span><span class="op">)</span> <span class="kw">break</span>               <span class="co"># a million whole reads, stop trying</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu">looks_right</span><span class="op">(</span><span class="va">lines</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/stop.html">stop</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">run</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="st">" didn't download properly after five tries. "</span>,</span>
+<span>         <span class="st">"Wait a while, then run this step again."</span><span class="op">)</span></span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/connections.html">gzfile</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">fastq</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="st">"w"</span><span class="op">)</span>          <span class="co"># write a small zipped copy into data/</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/writeLines.html">writeLines</a></span><span class="op">(</span><span class="va">lines</span>, <span class="va">out</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/connections.html">close</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> eight <code>Fetching</code> messages, eight <code>_1M.fastq.gz</code> files in your <code>data</code> folder, and no error.</p>
+<p><strong>Why the check:</strong> the archive sometimes drops the connection part way, or sends a damaged piece, and R may not complain. You’d be left with a file that looks fine but gives wrong results. So <code>looks_right</code> checks every read before the file is saved: four million lines, each read’s four lines in the right order, only the letters A, C, G, T and N in the bases, and one quality letter per base. A file that fails is fetched again, up to five times. If you run the step again, files already saved and checked are skipped.</p>
+<p><strong>A shortcut we’ve taken:</strong> these are the <em>first</em> million reads, not a random million. It’s fine for public data like this. For your own files, use the random sampling from Chapter 1, which is the better habit.</p>
+</div>
+<div id="step-4-download-the-ready-made-index" class="section level3" number="2.4.4">
+<h3>
+<span class="header-section-number">2.4.4</span> Step 4: Download the Ready-Made Index<a class="anchor" aria-label="anchor" href="#step-4-download-the-ready-made-index"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> kallisto needs a list of every known human RNA transcript, arranged for fast lookup. That’s the index. kallisto’s authors have already built it, so you download it once and use it for every human experiment. It’s about 145 MB.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"index/human"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://github.com/pachterlab/kallisto-transcriptome-indices/releases/download/v1/human_index_standard.tar.xz"</span>,</span>
+<span>  destfile <span class="op">=</span> <span class="st">"index/human.tar.xz"</span>,</span>
+<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/untar.html">untar</a></span><span class="op">(</span><span class="st">"index/human.tar.xz"</span>, exdir <span class="op">=</span> <span class="st">"index/human"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html">list.files</a></span><span class="op">(</span><span class="st">"index/human"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> two files. <code>index.idx</code> is the index. <code>t2g.txt</code> says which gene each transcript belongs to.</p>
+</div>
+<div id="step-5-match-the-reads" class="section level3" number="2.4.5">
+<h3>
+<span class="header-section-number">2.4.5</span> Step 5: Match the Reads<a class="anchor" aria-label="anchor" href="#step-5-match-the-reads"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> for each read, kallisto finds the transcripts it could have come from, then works out how many reads belong to each one.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cores</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu">parallel</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/parallel/detectCores.html">detectCores</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># use all but one of your Mac's cores</span></span>
+<span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">samples</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html">message</a></span><span class="op">(</span><span class="st">"Matching "</span>, <span class="va">samples</span><span class="op">$</span><span class="va">run</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/system2.html">system2</a></span><span class="op">(</span><span class="va">kallisto</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"quant"</span>,</span>
+<span>                      <span class="st">"-i"</span>, <span class="st">"index/human/index.idx"</span>,</span>
+<span>                      <span class="st">"-o"</span>, <span class="fu"><a href="https://rdrr.io/r/base/shQuote.html">shQuote</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">out</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>                      <span class="st">"--single"</span>, <span class="st">"-l"</span>, <span class="st">"200"</span>, <span class="st">"-s"</span>, <span class="st">"30"</span>,</span>
+<span>                      <span class="st">"-t"</span>, <span class="va">cores</span>,</span>
+<span>                      <span class="fu"><a href="https://rdrr.io/r/base/shQuote.html">shQuote</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">fastq</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p><code>--single</code> says we’re using read 1 only. kallisto then asks for the typical length of your library’s fragments (<code>-l</code>) and how much it varies (<code>-s</code>). 200 and 30 are reasonable guesses, and a guess is fine for a quick look.</p>
+<p><strong>What to expect:</strong> about 12 seconds a sample on our Mac using four cores, and 1.6 GB of memory.</p>
+<p>Now check how many reads found a match:</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">percent_matched</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">out</span>, <span class="kw">function</span><span class="op">(</span><span class="va">folder</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="va">folder</span>, <span class="st">"run_info.json"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"[^0-9.]"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"p_pseudoaligned"</span>, <span class="va">info</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>run <span class="op">=</span> <span class="va">samples</span><span class="op">$</span><span class="va">run</span>, percent_matched <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">percent_matched</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> about 91 or 92 percent in every sample. For your own data the number may differ. What matters is that it’s similar across your samples. One far below the others is worth a second look.</p>
+</div>
+<div id="step-6-count-reads-per-gene" class="section level3" number="2.4.6">
+<h3>
+<span class="header-section-number">2.4.6</span> Step 6: Count Reads per Gene<a class="anchor" aria-label="anchor" href="#step-6-count-reads-per-gene"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> the PCA and the gene plot both need a simple table: genes down the side, samples across the top, a number of reads in each box. kallisto counts reads per transcript, and one gene can have many transcripts, so we add them up.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Which gene each transcript belongs to</span></span>
+<span><span class="va">t2g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.delim</a></span><span class="op">(</span><span class="st">"index/human/t2g.txt"</span>, header <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">gene_name</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">t2g</span><span class="op">$</span><span class="va">V3</span> <span class="op">==</span> <span class="st">""</span>, <span class="va">t2g</span><span class="op">$</span><span class="va">V2</span>, <span class="va">t2g</span><span class="op">$</span><span class="va">V3</span><span class="op">)</span>   <span class="co"># use the gene's ID if it has no name</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">gene_name</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">t2g</span><span class="op">$</span><span class="va">V1</span></span>
+<span></span>
+<span><span class="co"># Add up the reads for each gene, one sample at a time</span></span>
+<span><span class="va">count_genes</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">folder</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.delim</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="va">folder</span>, <span class="st">"abundance.tsv"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">est_counts</span>, <span class="va">gene_name</span><span class="op">[</span><span class="va">result</span><span class="op">$</span><span class="va">target_id</span><span class="op">]</span>, <span class="va">sum</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">out</span>, <span class="va">count_genes</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">$</span><span class="va">run</span></span>
+<span></span>
+<span><span class="va">counts</span><span class="op">[</span><span class="st">"PER1"</span>, <span class="op">]</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> eight numbers for PER1, small in the untreated samples and larger in the treated ones.</p>
+</div>
+<div id="step-7-the-pca-plot" class="section level3" number="2.4.7">
+<h3>
+<span class="header-section-number">2.4.7</span> Step 7: The PCA Plot<a class="anchor" aria-label="anchor" href="#step-7-the-pca-plot"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> a PCA squeezes thousands of genes down to two axes, so samples with similar gene activity land close together. It’s a quick way to see whether samples that should be alike are alike.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="va">counts</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">10</span>, <span class="op">]</span>     <span class="co"># drop genes with almost no reads</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">samples</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">samples</span><span class="op">$</span><span class="va">run</span></span>
+<span><span class="va">samples</span><span class="op">$</span><span class="va">dex</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">dex</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"untreated"</span>, <span class="st">"dex"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">samples</span><span class="op">$</span><span class="va">donor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">samples</span><span class="op">$</span><span class="va">donor</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dds</span> <span class="op">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span><span class="op">(</span>countData <span class="op">=</span> <span class="va">counts</span>,</span>
+<span>                              colData   <span class="op">=</span> <span class="va">samples</span>,</span>
+<span>                              design    <span class="op">=</span> <span class="op">~</span> <span class="va">donor</span> <span class="op">+</span> <span class="va">dex</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vsd</span> <span class="op">&lt;-</span> <span class="fu">varianceStabilizingTransformation</span><span class="op">(</span><span class="va">dds</span><span class="op">)</span>  <span class="co"># puts genes on a comparable scale</span></span>
+<span></span>
+<span><span class="va">pca</span> <span class="op">&lt;-</span> <span class="fu">plotPCA</span><span class="op">(</span><span class="va">vsd</span>, intgroup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dex"</span>, <span class="st">"donor"</span><span class="op">)</span>, returnData <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">pca</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">PC1</span>, <span class="va">PC2</span>, colour <span class="op">=</span> <span class="va">dex</span>, shape <span class="op">=</span> <span class="va">donor</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme_bw</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><strong>What we saw:</strong> the four treated samples on one side of PC1, the four untreated on the other. PC2 mostly set one donor, N080611, apart from the other three. That’s normal, because the samples come from different people.</p>
+</div>
+<div id="step-8-one-gene-you-know" class="section level3" number="2.4.8">
+<h3>
+<span class="header-section-number">2.4.8</span> Step 8: One Gene You Know<a class="anchor" aria-label="anchor" href="#step-8-one-gene-you-know"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> the PCA shows that the samples differ. A gene you know shows whether they differ in the way you expected. PER1 is one of the genes the study confirmed going up with dexamethasone.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dds</span> <span class="op">&lt;-</span> <span class="fu">estimateSizeFactors</span><span class="op">(</span><span class="va">dds</span><span class="op">)</span>                <span class="co"># corrects for different read numbers</span></span>
+<span></span>
+<span><span class="st">"PER1"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">dds</span><span class="op">)</span>                      <span class="co"># TRUE means PER1 has enough reads to plot</span></span>
+<span></span>
+<span><span class="va">per1</span> <span class="op">&lt;-</span> <span class="fu">plotCounts</span><span class="op">(</span><span class="va">dds</span>, gene <span class="op">=</span> <span class="st">"PER1"</span>,</span>
+<span>                   intgroup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dex"</span>, <span class="st">"donor"</span><span class="op">)</span>,</span>
+<span>                   returnData <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">per1</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">dex</span>, <span class="va">count</span>, group <span class="op">=</span> <span class="va">donor</span>, colour <span class="op">=</span> <span class="va">donor</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>y <span class="op">=</span> <span class="st">"PER1 reads (normalised)"</span>, x <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme_bw</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><strong>What we saw:</strong> four lines, one per donor, every one sloping up. Untreated samples had fewer than 10 PER1 reads, treated samples had about 40 to 70.</p>
+<p><strong>Problem:</strong> <code>FALSE</code> at the check means the gene had too few reads to plot. That can happen if your own gene is expressed at a low level. Pick one with higher expression, or sample more reads.</p>
+</div>
+</div>
+<div id="reading-your-result" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> Reading Your Result<a class="anchor" aria-label="anchor" href="#reading-your-result"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Worked:</strong> treated and untreated sit apart on the PCA, and PER1 goes up in each donor. The experiment did what it should, and the data is good enough to take further.</p>
+<p><strong>Worth a conversation:</strong> one sample sits away from everything else, or the groups overlap completely. It might be a sample swap, a failed library, or a treatment with little effect. That’s exactly the conversation to have with StemCore or the bioinformatics core, before anyone spends time on a full analysis.</p>
+<p><strong>What this can’t tell you:</strong> which genes change significantly, by how much, or what they mean. For that you need the full analysis, with every read, the whole genome and proper statistics.</p>
+</div>
+<div id="doing-it-with-your-own-data" class="section level2" number="2.6">
+<h2>
+<span class="header-section-number">2.6</span> Doing It With Your Own Data<a class="anchor" aria-label="anchor" href="#doing-it-with-your-own-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>You’ll follow the same eight steps, with four changes.</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Step 2:</strong> fill the table with your own sample names, conditions and file paths. Leave out the <code>url</code> column. If your samples don’t come in pairs, leave out <code>donor</code> too, and take it out of Steps 7 and 8.</li>
+<li>
+<strong>Step 3:</strong> don’t fetch from the web. Take a random million reads of read 1 from each file, as in Chapter 1, and save them into <code>data/</code>.</li>
+<li>
+<strong>Step 4:</strong> for human data, use the index you already have. For mouse, download the mouse one (below), and change <code>index/human</code> to <code>index/mouse</code> in Steps 5 and 6.</li>
+<li>
+<strong>Step 8:</strong> swap PER1 for a gene you expect to change. Mouse gene names are written like <code>Per1</code>.</li>
+</ol>
+<div id="the-mouse-index" class="section level3" number="2.6.1">
+<h3>
+<span class="header-section-number">2.6.1</span> The Mouse Index<a class="anchor" aria-label="anchor" href="#the-mouse-index"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"index/mouse"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://github.com/pachterlab/kallisto-transcriptome-indices/releases/download/v1/mouse_index_standard.tar.xz"</span>,</span>
+<span>  destfile <span class="op">=</span> <span class="st">"index/mouse.tar.xz"</span>,</span>
+<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/untar.html">untar</a></span><span class="op">(</span><span class="st">"index/mouse.tar.xz"</span>, exdir <span class="op">=</span> <span class="st">"index/mouse"</span><span class="op">)</span></span></code></pre></div>
+<p>We haven’t run mouse data through these steps yet.</p>
+</div>
+</div>
+<div id="common-problems-and-solutions-1" class="section level2" number="2.7">
+<h2>
+<span class="header-section-number">2.7</span> Common Problems and Solutions<a class="anchor" aria-label="anchor" href="#common-problems-and-solutions-1"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Problem:</strong> Step 3 stops with <code>cannot open the connection</code> or a timeout.</p>
+<p><strong>Cause:</strong> the download was interrupted, or ENA was slow.</p>
+<p><strong>Solution:</strong> run Step 3 again. If it keeps failing on the same sample, check your connection and try later.</p>
+<p><strong>Problem:</strong> Step 3 stops with <code>didn't download properly after five tries</code>.</p>
+<p><strong>Cause:</strong> the archive dropped the connection, or sent a damaged piece, five times in a row for that sample.</p>
+<p><strong>Solution:</strong> wait a while and run Step 3 again. It skips the files already saved and checked, and fetches the rest.</p>
+<p><strong>Problem:</strong> Step 5 prints nothing, or R says <code>error in running command</code>.</p>
+<p><strong>Cause:</strong> R can’t find kallisto.</p>
+<p><strong>Solution:</strong> check you’re in the <code>quicklook</code> Project, and that <code>file.exists("kallisto/kallisto")</code> says <code>TRUE</code>. If not, go back to Step 4 of Chapter 1.</p>
+</div>
+<div id="a-deeper-dive-1" class="section level2 deeper-dive" number="2.8">
+<h2>
+<span class="header-section-number">2.8</span> A Deeper Dive<a class="anchor" aria-label="anchor" href="#a-deeper-dive-1"><i class="fas fa-link"></i></a>
+</h2>
+<div id="why-count-reads-per-gene" class="section level3" number="2.8.1">
+<h3>
+<span class="header-section-number">2.8.1</span> Why Count Reads per Gene<a class="anchor" aria-label="anchor" href="#why-count-reads-per-gene"><i class="fas fa-link"></i></a>
+</h3>
+<p>A gene with higher expression in a sample makes more RNA, so more of the sequenced fragments come from it. Counting reads per gene is the simplest measure of how active each gene is.</p>
+</div>
+<div id="why-the-odd-transformation" class="section level3" number="2.8.2">
+<h3>
+<span class="header-section-number">2.8.2</span> Why the Odd Transformation<a class="anchor" aria-label="anchor" href="#why-the-odd-transformation"><i class="fas fa-link"></i></a>
+</h3>
+<p>Raw counts span from zero to tens of thousands. Without adjusting them, a PCA is dominated by the few most highly expressed genes. <code>varianceStabilizingTransformation</code> brings genes onto a scale where each can contribute.</p>
+</div>
+<div id="why-the-design-mentions-donor" class="section level3" number="2.8.3">
+<h3>
+<span class="header-section-number">2.8.3</span> Why the Design Mentions Donor<a class="anchor" aria-label="anchor" href="#why-the-design-mentions-donor"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>design = ~ donor + dex</code> tells DESeq2 that samples come in donor pairs. It doesn’t change the PCA, but it’s the right design for this experiment and you’ll need it when you go further.</p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="chapter-1---setting-up.html">Chapter 1 - Setting Up</a></div>
+<div class="empty"></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#chapter-2---bulk-rna-seq-did-it-work">Chapter 2 - Bulk RNA-seq: Did It Work?</a></li>
+<li>
+<a class="nav-link" href="#what-youll-end-up-with"><span class="header-section-number">2.1</span> What You’ll End Up With</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#when-it-worked"><span class="header-section-number">2.1.1</span> When It Worked</a></li>
+<li><a class="nav-link" href="#when-something-has-gone-wrong"><span class="header-section-number">2.1.2</span> When Something Has Gone Wrong</a></li>
+<li><a class="nav-link" href="#checking-your-own"><span class="header-section-number">2.1.3</span> Checking Your Own</a></li>
+<li><a class="nav-link" href="#handing-this-to-an-ai"><span class="header-section-number">2.1.4</span> Handing This to an AI</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#the-example-data"><span class="header-section-number">2.2</span> The Example Data</a></li>
+<li><a class="nav-link" href="#the-plan-and-why-its-small"><span class="header-section-number">2.3</span> The Plan, and Why It’s Small</a></li>
+<li>
+<a class="nav-link" href="#the-essentials-1"><span class="header-section-number">2.4</span> The Essentials</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#step-1-load-the-packages"><span class="header-section-number">2.4.1</span> Step 1: Load the Packages</a></li>
+<li><a class="nav-link" href="#step-2-describe-the-samples"><span class="header-section-number">2.4.2</span> Step 2: Describe the Samples</a></li>
+<li><a class="nav-link" href="#step-3-fetch-a-million-reads-per-sample"><span class="header-section-number">2.4.3</span> Step 3: Fetch a Million Reads per Sample</a></li>
+<li><a class="nav-link" href="#step-4-download-the-ready-made-index"><span class="header-section-number">2.4.4</span> Step 4: Download the Ready-Made Index</a></li>
+<li><a class="nav-link" href="#step-5-match-the-reads"><span class="header-section-number">2.4.5</span> Step 5: Match the Reads</a></li>
+<li><a class="nav-link" href="#step-6-count-reads-per-gene"><span class="header-section-number">2.4.6</span> Step 6: Count Reads per Gene</a></li>
+<li><a class="nav-link" href="#step-7-the-pca-plot"><span class="header-section-number">2.4.7</span> Step 7: The PCA Plot</a></li>
+<li><a class="nav-link" href="#step-8-one-gene-you-know"><span class="header-section-number">2.4.8</span> Step 8: One Gene You Know</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#reading-your-result"><span class="header-section-number">2.5</span> Reading Your Result</a></li>
+<li>
+<a class="nav-link" href="#doing-it-with-your-own-data"><span class="header-section-number">2.6</span> Doing It With Your Own Data</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#the-mouse-index"><span class="header-section-number">2.6.1</span> The Mouse Index</a></li></ul>
+</li>
+<li><a class="nav-link" href="#common-problems-and-solutions-1"><span class="header-section-number">2.7</span> Common Problems and Solutions</a></li>
+<li>
+<a class="nav-link" href="#a-deeper-dive-1"><span class="header-section-number">2.8</span> A Deeper Dive</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#why-count-reads-per-gene"><span class="header-section-number">2.8.1</span> Why Count Reads per Gene</a></li>
+<li><a class="nav-link" href="#why-the-odd-transformation"><span class="header-section-number">2.8.2</span> Why the Odd Transformation</a></li>
+<li><a class="nav-link" href="#why-the-design-mentions-donor"><span class="header-section-number">2.8.3</span> Why the Design Mentions Donor</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>A Quick Look at Your Sequencing Data</strong>: First version, tested on one Mac" was written by Damian Carragher, StemCore Laboratories, Ottawa Hospital Research Institute. Last revised 2026-12-29.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

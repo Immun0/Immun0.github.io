@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 1 Chapter 1 - Setting Up | A Quick Look at Your Sequencing Data</title>
+<meta name="author" content="Damian Carragher">
+<meta name="author" content="StemCore Laboratories">
+<meta name="author" content="Ottawa Hospital Research Institute">
+<meta name="description" content="Set up R, RStudio, ShortRead, DESeq2 and kallisto on a Mac, once, and learn to take a small random sample of your own FASTQ files.">
+<meta name="generator" content="bookdown 0.37 with bs4_book()">
+<meta property="og:title" content="Chapter 1 Chapter 1 - Setting Up | A Quick Look at Your Sequencing Data">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Set up R, RStudio, ShortRead, DESeq2 and kallisto on a Mac, once, and learn to take a small random sample of your own FASTQ files.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 1 Chapter 1 - Setting Up | A Quick Look at Your Sequencing Data">
+<meta name="twitter:description" content="Set up R, RStudio, ShortRead, DESeq2 and kallisto on a Mac, once, and learn to take a small random sample of your own FASTQ files.">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.6.1/transition.js"></script><script src="libs/bs3compat-0.6.1/tabs.js"></script><script src="libs/bs3compat-0.6.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://core-principles.com/quick-look-genomics/chapter-1---setting-up.html">
+<script defer src="../js/sitebar.js" data-section="genomics"></script>
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="First version, tested on one Mac">A Quick Look at Your Sequencing Data</a>:
+        <small class="text-muted">First version, tested on one Mac</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Before You Start</a></li>
+<li><a class="active" href="chapter-1---setting-up.html">Chapter 1 - Setting Up</a></li>
+<li><a class="" href="chapter-2---bulk-rna-seq-did-it-work.html">Chapter 2 - Bulk RNA-seq: Did It Work?</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="chapter-1---setting-up" class="section level1" number="1">
+<h1>
+Chapter 1 - Setting Up<a class="anchor" aria-label="anchor" href="#chapter-1---setting-up"><i class="fas fa-link"></i></a>
+</h1>
+<div id="what-were-building" class="section level2" number="1.1">
+<h2>
+<span class="header-section-number">1.1</span> What We’re Building<a class="anchor" aria-label="anchor" href="#what-were-building"><i class="fas fa-link"></i></a>
+</h2>
+<p>One working install that every later page uses. You do this once.</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>R, compiler tools and RStudio:</strong> the same three things as Chapter 2 of <em>Analysing Cytometry Data with R</em>.</li>
+<li>
+<strong>An RStudio Project:</strong> one folder that holds your data, your index, kallisto and your results.</li>
+<li>
+<strong>Two Bioconductor packages:</strong> ShortRead to read and sample FASTQ files, and DESeq2 to make the plots.</li>
+<li>
+<strong>kallisto:</strong> a small free program that works out which gene each read came from. It isn’t an R package, but we install it and run it from R.</li>
+</ol>
+<p>Then we’ll cover two short skills you’ll use on every page: telling R where your data lives, and taking a small sample of it.</p>
+</div>
+<div id="version-notes" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> Version Notes<a class="anchor" aria-label="anchor" href="#version-notes"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Run on one Mac on 22 December 2026 (M5 Pro, 24 GB of memory, R 4.6.2). Not yet tested on a smaller Mac.</strong></p>
+<ul>
+<li>The current Bioconductor release is 3.24, and it works with R 4.6.0 (<a href="https://bioconductor.org/install/">Bioconductor install page</a>).</li>
+<li>ShortRead 1.72.1 and DESeq2 1.54.2 installed as ready-built packages for Apple silicon. Ready-built means nothing has to be compiled on your Mac.</li>
+<li>kallisto 0.52.0, the Mac version from <a href="https://github.com/pachterlab/kallisto/releases">its authors’ download page</a>. It’s built for Apple silicon.</li>
+</ul>
+<p><strong>Recommendation:</strong> install the newest R 4.6 and let BiocManager pick the matching package versions. If you’re reading this after Bioconductor’s next release, the version numbers will be higher. The steps stay the same.</p>
+</div>
+<div id="the-essentials" class="section level2 essentials" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> The Essentials<a class="anchor" aria-label="anchor" href="#the-essentials"><i class="fas fa-link"></i></a>
+</h2>
+<div id="step-1-r-compiler-tools-and-rstudio" class="section level3" number="1.3.1">
+<h3>
+<span class="header-section-number">1.3.1</span> Step 1: R, Compiler Tools and RStudio<a class="anchor" aria-label="anchor" href="#step-1-r-compiler-tools-and-rstudio"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Already done Chapter 2 of the cytometry course?</strong> Skip to the check at the end of this step.</p>
+<p>If not, here’s the short version for a Mac:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>R:</strong> go to <a href="https://cloud.r-project.org/" class="uri">https://cloud.r-project.org/</a>, click “Download R for macOS” and pick the installer for <strong>Apple silicon</strong>. Run it with the default settings.</li>
+<li>
+<strong>Compiler tools:</strong> open the Terminal app, paste <code>xcode-select --install</code> and follow the prompts. The packages here arrive ready-built, so you may never need these. Other packages will, so install them now and forget about them.</li>
+<li>
+<strong>RStudio:</strong> go to <a href="https://posit.co/downloads/" class="uri">https://posit.co/downloads/</a>, download RStudio Desktop (the free one) and install it.</li>
+</ol>
+<p>Chapter 2 of the cytometry course walks through each of these with pictures.</p>
+<p><strong>Check:</strong> open RStudio. In the Console (bottom left), type this and press Enter:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">R.version.string</span></span>
+<span><span class="va">R.version</span><span class="op">$</span><span class="va">arch</span></span></code></pre></div>
+<p><strong>Success looks like:</strong> a version starting <code>R version 4.6</code> and an arch of <code>aarch64</code>. <code>aarch64</code> means R is running natively on Apple silicon.</p>
+<p><strong>Problem:</strong> an arch of <code>x86_64</code> means you installed the Intel version of R. It will run, but slowly, through Apple’s translation layer. Reinstall R with the Apple silicon installer.</p>
+</div>
+<div id="step-2-make-a-project-folder" class="section level3" number="1.3.2">
+<h3>
+<span class="header-section-number">1.3.2</span> Step 2: Make a Project Folder<a class="anchor" aria-label="anchor" href="#step-2-make-a-project-folder"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> a Project tells R that one folder is home. Every file path on these pages is written from that folder, so the same code works on anyone’s Mac.</p>
+<ol style="list-style-type: decimal">
+<li>In RStudio: <strong>File &gt; New Project &gt; New Directory &gt; New Project</strong>.</li>
+<li>Call it <code>quicklook</code> and put it somewhere with plenty of space, your Documents folder is fine.</li>
+<li>Click <strong>Create Project</strong>. RStudio restarts inside the new folder.</li>
+</ol>
+<p>Now make three subfolders for the things we’ll create. Paste this into the Console:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"data"</span><span class="op">)</span>      <span class="co"># your sampled FASTQ files</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"index"</span><span class="op">)</span>     <span class="co"># the ready-made index</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"results"</span><span class="op">)</span>   <span class="co"># counts and plots</span></span></code></pre></div>
+<p>You’ll see the three folders appear in the Files pane (bottom right).</p>
+</div>
+<div id="step-3-install-the-packages" class="section level3" number="1.3.3">
+<h3>
+<span class="header-section-number">1.3.3</span> Step 3: Install the Packages<a class="anchor" aria-label="anchor" href="#step-3-install-the-packages"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> packages add the tools base R doesn’t have. These two come from Bioconductor, the collection of R packages for biology, so we install them with BiocManager, Bioconductor’s installer.</p>
+<p>Paste this whole block into the Console:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># BiocManager installs Bioconductor packages</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html">require</a></span><span class="op">(</span><span class="st">"BiocManager"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># The two packages these pages use</span></span>
+<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ShortRead"</span>, <span class="st">"DESeq2"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>This takes a few minutes, as R fetches each package and everything it depends on. Lots of red text scrolls past. Red doesn’t mean wrong in R: most of it is progress messages.</p>
+<p>You may be asked two questions:</p>
+<ul>
+<li>
+<strong>“Update all/some/none?”</strong> Type <code>a</code> and press Enter. This keeps the packages you already have in step with the new ones.</li>
+<li>
+<strong>“Do you want to install from sources the packages which need compilation?”</strong> Type <code>no</code> and press Enter. “No” means use the ready-built versions.</li>
+</ul>
+</div>
+<div id="step-4-install-kallisto" class="section level3" number="1.3.4">
+<h3>
+<span class="header-section-number">1.3.4</span> Step 4: Install kallisto<a class="anchor" aria-label="anchor" href="#step-4-install-kallisto"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> something has to work out which gene each read came from. kallisto does it quickly and in little memory, so it suits a laptop.</p>
+<p>Paste this into the Console. It downloads kallisto and unpacks it into your Project folder:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://github.com/pachterlab/kallisto/releases/download/v0.52.0/kallisto_mac-v0.52.0.tar.gz"</span>,</span>
+<span>  destfile <span class="op">=</span> <span class="st">"kallisto.tar.gz"</span>,</span>
+<span>  mode <span class="op">=</span> <span class="st">"wb"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/untar.html">untar</a></span><span class="op">(</span><span class="st">"kallisto.tar.gz"</span><span class="op">)</span></span></code></pre></div>
+<p>You’ll see a new <code>kallisto</code> folder in the Files pane. The program is inside it, also called <code>kallisto</code>.</p>
+</div>
+<div id="step-5-check-the-install-works" class="section level3" number="1.3.5">
+<h3>
+<span class="header-section-number">1.3.5</span> Step 5: Check the Install Works<a class="anchor" aria-label="anchor" href="#step-5-check-the-install-works"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>Why:</strong> a package can install and still fail to run. This loads both packages and asks kallisto for its version.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ShortRead</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">DESeq2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/system2.html">system2</a></span><span class="op">(</span><span class="st">"kallisto/kallisto"</span>, <span class="st">"version"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/base/system2.html">system2()</a></code> is how R runs a program that isn’t part of R.</p>
+<p><strong>Success looks like:</strong> the two <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> lines finish without an <code>Error</code>, and the last line prints <code>kallisto, version 0.52.0</code>. Messages about objects being “masked” are normal.</p>
+<p><strong>Problem:</strong> <code>there is no package called 'ShortRead'</code> (or <code>'DESeq2'</code>) means Step 3 didn’t finish. Run Step 3 again and read the last few lines for the first real error.</p>
+<p><strong>Problem:</strong> <code>error in running command</code>, or nothing printed after the <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> lines, means R can’t find kallisto. Check that you opened the <code>quicklook</code> Project, then run Step 4 again.</p>
+</div>
+</div>
+<div id="r-and-the-shell-two-places-to-type" class="section level2" number="1.4">
+<h2>
+<span class="header-section-number">1.4</span> R and the Shell: Two Places to Type<a class="anchor" aria-label="anchor" href="#r-and-the-shell-two-places-to-type"><i class="fas fa-link"></i></a>
+</h2>
+<p>RStudio’s bottom-left pane has a <strong>Console</strong> tab and a <strong>Terminal</strong> tab. They look alike, but each one understands a different language.</p>
+<ul>
+<li>
+<strong>Console:</strong> talks to R. The prompt is <code>&gt;</code>. Everything on these pages goes here unless we say otherwise.</li>
+<li>
+<strong>Terminal:</strong> talks to your Mac’s shell, the same as the Terminal app. On a current Mac the prompt ends in <code>%</code>. Most bioinformatics guides online are written for this.</li>
+</ul>
+<p>You’ll meet both when you go further, so it’s worth seeing the difference once. In the Console, make a tiny FASTQ file of one read:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"@read1"</span>,</span>
+<span>             <span class="st">"GATTACAGATTACAGATTACA"</span>,</span>
+<span>             <span class="st">"+"</span>,</span>
+<span>             <span class="st">"IIIIIIIIIIIIIIIIIIIII"</span><span class="op">)</span>,</span>
+<span>           <span class="st">"example.fastq"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="st">"example.fastq"</span><span class="op">)</span></span></code></pre></div>
+<p>Now click the <strong>Terminal</strong> tab and type this, then press Enter:</p>
+<pre><code>head example.fastq</code></pre>
+<p>You get the same four lines, once from R and once from the shell. Every FASTQ read is four lines: a name, the bases, a <code>+</code>, and a quality score for each base.</p>
+</div>
+<div id="pointing-r-at-your-data" class="section level2" number="1.5">
+<h2>
+<span class="header-section-number">1.5</span> Pointing R at Your Data<a class="anchor" aria-label="anchor" href="#pointing-r-at-your-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>R needs a path to a file: where it is, written out. A path that’s wrong is the commonest error you’ll meet, so it’s worth getting right.</p>
+<p><strong>Data inside your Project folder.</strong> Write the path from the Project folder:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html">file.exists</a></span><span class="op">(</span><span class="st">"data/MySample_R1.fastq.gz"</span><span class="op">)</span></span></code></pre></div>
+<p><code>TRUE</code> means R can see it. <code>FALSE</code> means the name or folder is wrong. Check the spelling in the Files pane, capitals count.</p>
+<p><strong>Data on a network drive.</strong> In Finder, use <strong>Go &gt; Connect to Server</strong> to connect the drive. It then appears under <code>/Volumes</code>. Find the exact path by dragging the file from Finder into the Terminal tab, which types the path out for you. In R:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fastq_on_drive</span> <span class="op">&lt;-</span> <span class="st">"/Volumes/SHARE_NAME/path/to/MySample_R1.fastq.gz"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files.html">file.exists</a></span><span class="op">(</span><span class="va">fastq_on_drive</span><span class="op">)</span></span></code></pre></div>
+<p>Reading a whole FASTQ over a network is slow. Take your sample from the drive (next section) and write the small file into <code>data/</code>, so everything after that runs from your laptop.</p>
+<p><strong>Data on the web.</strong> R can read straight from a web address. The worked example on the next page does exactly this, so you don’t download whole files you don’t need.</p>
+<p><strong>Your StemCore data.</strong> Where your files come from depends on what we sequenced.</p>
+<ul>
+<li>
+<strong>Bulk libraries, such as bulk RNA-seq:</strong> your FASTQ files come through BaseSpace, Illumina’s website for sequencing data. We send you a link. Accept the share, open the project and download it. BaseSpace uses a small program called the BaseSpace Downloader to fetch a whole project (<a href="https://help.basespace.illumina.com/manage-data/download/download-project-files">Illumina’s instructions</a>). <strong>The link is open for 30 days, so download your files as soon as you get it.</strong>
+</li>
+<li>
+<strong>10x single cell libraries:</strong> the Bioinformatics Core runs these through Cell Ranger, 10x’s own software, and gives you the files. The bulk RNA-seq page isn’t written for single cell data.</li>
+</ul>
+<p>Save the originals somewhere with room and a backup, and leave them as they are. Put only your small samples (next section) in <code>data/</code>.</p>
+</div>
+<div id="taking-a-small-sample" class="section level2" number="1.6">
+<h2>
+<span class="header-section-number">1.6</span> Taking a Small Sample<a class="anchor" aria-label="anchor" href="#taking-a-small-sample"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Why:</strong> a FASTQ file from one sample can hold tens of millions of reads. A million, picked at random, gives much the same overall picture and runs on a laptop in minutes. That’s why these pages work from a sample and not the whole file.</p>
+<p>ShortRead does the sampling. It reads through the whole file once, keeping a random million as it goes, so expect this to take a little while on a big file:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ShortRead</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sampler</span> <span class="op">&lt;-</span> <span class="fu">FastqSampler</span><span class="op">(</span><span class="st">"/Volumes/SHARE_NAME/path/to/MySample_R1.fastq.gz"</span>,</span>
+<span>                        n <span class="op">=</span> <span class="fl">1e6</span><span class="op">)</span>          <span class="co"># 1e6 is one million</span></span>
+<span><span class="va">reads</span> <span class="op">&lt;-</span> <span class="fu">yield</span><span class="op">(</span><span class="va">sampler</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/connections.html">close</a></span><span class="op">(</span><span class="va">sampler</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">writeFastq</span><span class="op">(</span><span class="va">reads</span>, <span class="st">"data/MySample_R1_1M.fastq.gz"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">reads</span><span class="op">)</span>                             <span class="co"># should say 1000000</span></span></code></pre></div>
+<p><strong>Paired-end data:</strong> sample read 1 only. Sampling read 1 and read 2 files separately picks different reads from each, so the pairs no longer match. For a quick look, read 1 on its own is enough.</p>
+</div>
+<div id="common-problems-and-solutions" class="section level2" number="1.7">
+<h2>
+<span class="header-section-number">1.7</span> Common Problems and Solutions<a class="anchor" aria-label="anchor" href="#common-problems-and-solutions"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Problem:</strong> <code>cannot open file ... No such file or directory</code></p>
+<p><strong>Cause:</strong> the path is wrong, or the network drive isn’t connected.</p>
+<p><strong>Solution:</strong> run <code><a href="https://rdrr.io/r/base/files.html">file.exists()</a></code> on the path. Reconnect the drive in Finder if it’s on one.</p>
+<p><strong>Problem:</strong> <code>writeFastq</code> stops with an error about the file</p>
+<p><strong>Cause:</strong> the file already exists, because you’ve run the step before. <code>writeFastq</code> won’t write over a file.</p>
+<p><strong>Solution:</strong> delete the old file from <code>data/</code> in the Files pane, then run the step again.</p>
+<p><strong>Problem:</strong> a package install stops with <code>had non-zero exit status</code></p>
+<p><strong>Cause:</strong> usually a package that tried to compile and couldn’t.</p>
+<p><strong>Solution:</strong> check the compiler tools from Step 1 are installed, then run Step 3 again and answer <code>no</code> to installing from source.</p>
+</div>
+<div id="a-deeper-dive" class="section level2 deeper-dive" number="1.8">
+<h2>
+<span class="header-section-number">1.8</span> A Deeper Dive<a class="anchor" aria-label="anchor" href="#a-deeper-dive"><i class="fas fa-link"></i></a>
+</h2>
+<div id="why-bioconductor" class="section level3" number="1.8.1">
+<h3>
+<span class="header-section-number">1.8.1</span> Why Bioconductor<a class="anchor" aria-label="anchor" href="#why-bioconductor"><i class="fas fa-link"></i></a>
+</h3>
+<p>Bioconductor is a collection of R packages for biological data, released twice a year as a matched set. BiocManager makes sure every package you install comes from the same release, so they work together. That’s why we don’t use <code><a href="https://rdrr.io/r/utils/install.packages.html">install.packages()</a></code> for these two.</p>
+</div>
+<div id="what-an-index-is" class="section level3" number="1.8.2">
+<h3>
+<span class="header-section-number">1.8.2</span> What an Index Is<a class="anchor" aria-label="anchor" href="#what-an-index-is"><i class="fas fa-link"></i></a>
+</h3>
+<p>To place a read, a program needs its reference arranged for fast lookup, like a book’s index. Building one for a whole genome takes time, memory and disk. We skip that.</p>
+<p>RNA reads come from genes, so kallisto doesn’t need the whole genome. It needs the known RNA transcripts, a much smaller set. Its authors share <a href="https://github.com/pachterlab/kallisto-transcriptome-indices">ready-made indexes</a> for human and mouse, so on the next page you download one and never build your own.</p>
+<p>This works for RNA only. ChIP-seq, CUT&amp;RUN and ATAC-seq reads are DNA and can come from anywhere in the genome, so those pages will need a different tool.</p>
+</div>
+<div id="next-steps" class="section level3" number="1.8.3">
+<h3>
+<span class="header-section-number">1.8.3</span> Next Steps<a class="anchor" aria-label="anchor" href="#next-steps"><i class="fas fa-link"></i></a>
+</h3>
+<p>With these two packages and kallisto working, you have everything for the bulk RNA-seq page.</p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="index.html">Before You Start</a></div>
+<div class="next"><a href="chapter-2---bulk-rna-seq-did-it-work.html">Chapter 2 - Bulk RNA-seq: Did It Work?</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#chapter-1---setting-up">Chapter 1 - Setting Up</a></li>
+<li><a class="nav-link" href="#what-were-building"><span class="header-section-number">1.1</span> What We’re Building</a></li>
+<li><a class="nav-link" href="#version-notes"><span class="header-section-number">1.2</span> Version Notes</a></li>
+<li>
+<a class="nav-link" href="#the-essentials"><span class="header-section-number">1.3</span> The Essentials</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#step-1-r-compiler-tools-and-rstudio"><span class="header-section-number">1.3.1</span> Step 1: R, Compiler Tools and RStudio</a></li>
+<li><a class="nav-link" href="#step-2-make-a-project-folder"><span class="header-section-number">1.3.2</span> Step 2: Make a Project Folder</a></li>
+<li><a class="nav-link" href="#step-3-install-the-packages"><span class="header-section-number">1.3.3</span> Step 3: Install the Packages</a></li>
+<li><a class="nav-link" href="#step-4-install-kallisto"><span class="header-section-number">1.3.4</span> Step 4: Install kallisto</a></li>
+<li><a class="nav-link" href="#step-5-check-the-install-works"><span class="header-section-number">1.3.5</span> Step 5: Check the Install Works</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#r-and-the-shell-two-places-to-type"><span class="header-section-number">1.4</span> R and the Shell: Two Places to Type</a></li>
+<li><a class="nav-link" href="#pointing-r-at-your-data"><span class="header-section-number">1.5</span> Pointing R at Your Data</a></li>
+<li><a class="nav-link" href="#taking-a-small-sample"><span class="header-section-number">1.6</span> Taking a Small Sample</a></li>
+<li><a class="nav-link" href="#common-problems-and-solutions"><span class="header-section-number">1.7</span> Common Problems and Solutions</a></li>
+<li>
+<a class="nav-link" href="#a-deeper-dive"><span class="header-section-number">1.8</span> A Deeper Dive</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#why-bioconductor"><span class="header-section-number">1.8.1</span> Why Bioconductor</a></li>
+<li><a class="nav-link" href="#what-an-index-is"><span class="header-section-number">1.8.2</span> What an Index Is</a></li>
+<li><a class="nav-link" href="#next-steps"><span class="header-section-number">1.8.3</span> Next Steps</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>A Quick Look at Your Sequencing Data</strong>: First version, tested on one Mac" was written by Damian Carragher, StemCore Laboratories, Ottawa Hospital Research Institute. Last revised 2026-12-29.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

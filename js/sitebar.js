@@ -7,9 +7,11 @@
    data-section is optional: flow, genomics, r-analysis, about or mass.
    It underlines that section in the bar.
 
+   Pages with class "cp-page" on <body> get the full bar; every other page
+   gets a slim one that stays in view. Colours and styles are in css/bar.css.
+
    Links are built from this script's own location, so the bar works on the
    live site, on any other host, and from a local copy opened as a file.
-   The sections and colours mirror the nav in index.html; change both together.
    When the site moves to a static site generator this becomes its shared
    header include and this file goes. */
 (function () {
@@ -22,15 +24,14 @@
   if (window.self !== window.top) return;
 
   var sections = [
-    ['flow', 'Flow Cytometry', '#4ABCCC'],
-    ['genomics', 'Genomics', '#3267B0'],
-    ['r-analysis', 'R Analysis', '#1B3A70'],
-    ['about', 'About', '#CBD5E1'],
-    ['mass', 'Mass Cytometry', '#7CB26A']
+    ['Genomics/index.html', 'Genomics', ['genomics']],
+    ['FlowCytometry/index.html', 'Flow cytometry', ['flow', 'r-analysis', 'mass']],
+    ['index.html#about', 'StemCore', ['about']],
+    ['Find/index.html', 'Find something', []]
   ];
 
   // Previous and next: each section's pages in the order the main page lists
-  // them (index.html, #flow, #genomics, #about, #mass), with the card titles.
+  // them (Genomics/index.html, FlowCytometry/index.html), with the card titles.
   // A page walks only within its own section. Change both together.
   var series = [
     ['WhatIsFlowCytometry/index.html', 'What is Flow Cytometry?'],
@@ -103,71 +104,40 @@
     return a;
   }
 
-  var css =
-    '.cp-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;' +
-    'height:48px;padding:0 16px;background:#fff;border-bottom:1px solid #E0E5ED;' +
-    'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;' +
-    'overflow-x:auto;white-space:nowrap;box-sizing:border-box}' +
-    '.cp-bar a{display:flex;align-items:center;gap:8px;height:100%;padding:0 14px;' +
-    'font-size:13px;font-weight:500;color:#64748B;text-decoration:none;' +
-    'border-bottom:2px solid transparent;box-sizing:border-box;' +
-    // The Impress decks style every <a> as a grey button; undo that here.
-    'background:none;text-shadow:none;border-radius:0;border-top:0;border-left:0;' +
-    'border-right:0;transition:none;transform:none}' +
-    '.cp-bar a:hover,.cp-bar a:focus{background:none;text-shadow:none;transform:none}' +
-    '.cp-bar a:hover{color:#1B3A70}' +
-    '.cp-bar a.cp-active{color:#1B3A70;border-bottom-color:#4ABCCC}' +
-    '.cp-bar a.cp-home{padding-left:0;margin-right:8px;font-weight:600;color:#1B3A70}' +
-    '.cp-bar img{width:24px;height:24px}' +
-    '.cp-bar .cp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}' +
-    // Phones: the six links do not fit in one row, so the name drops to the
-    // logo alone and the sections wrap onto a second row instead of running
-    // off the right edge.
-    '@media (max-width:640px){' +
-    '.cp-bar{flex-wrap:wrap;height:auto;padding:4px 10px;overflow:visible;white-space:normal}' +
-    '.cp-bar a{height:32px;padding:0 7px;font-size:12px;gap:5px;white-space:nowrap}' +
-    '.cp-bar a.cp-home{margin-right:2px}' +
-    '.cp-bar .cp-name{display:none}}' +
-    // Previous and next strip at the foot of the page.
-    '.cp-pn{display:flex;justify-content:space-between;gap:16px;max-width:960px;' +
-    'margin:40px auto 24px;padding:16px;border-top:1px solid #E0E5ED;box-sizing:border-box;' +
-    'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;clear:both}' +
-    '.cp-pn a{display:flex;flex-direction:column;gap:2px;max-width:45%;color:#1B3A70;' +
-    'text-decoration:none;font-size:15px;font-weight:600;line-height:1.3}' +
-    '.cp-pn a:hover .cp-pn-title{text-decoration:underline}' +
-    '.cp-pn .cp-next{margin-left:auto;text-align:right}' +
-    '.cp-pn .cp-pn-label{font-size:12px;font-weight:500;color:#64748B}' +
-    // On a slide deck the strip would sit under the deck, so the two links
-    // go at the right-hand end of the bar instead, as arrows.
-    '.cp-bar a.cp-arrow{padding:0 10px}' +
-    '.cp-bar .cp-arrows{display:flex;height:100%;margin-left:auto}' +
-    '@media (max-width:640px){.cp-pn{flex-direction:column}.cp-pn a{max-width:100%}' +
-    '.cp-bar .cp-arrows{height:32px}}';
-
   function build() {
-    var style = document.createElement('style');
-    style.textContent = css;
-    document.head.appendChild(style);
-
+    var front = document.body.classList.contains('cp-page');
     var bar = document.createElement('nav');
-    bar.className = 'cp-bar';
+    bar.className = front ? 'cp-bar' : 'cp-bar cp-slim';
     bar.setAttribute('aria-label', 'Core Principles');
 
     var home = document.createElement('a');
     home.className = 'cp-home';
     home.href = base;
     home.target = '_top';
-    home.innerHTML = '<img src="' + base + 'Images/favicon.png" alt="Core Principles"><span class="cp-name">Core Principles</span>';
+    home.innerHTML = '<img src="' + base + 'Images/core-principles-wide.svg" alt="Core Principles home" width="743" height="148">';
     bar.appendChild(home);
 
+    // The same links twice: in a row, and in the Menu that replaces the row on a phone.
+    var links = document.createElement('span');
+    links.className = 'cp-links';
+    var menu = document.createElement('details');
+    menu.className = 'cp-menu';
+    menu.innerHTML = '<summary>Menu</summary><div></div>';
     sections.forEach(function (s) {
-      var a = document.createElement('a');
-      a.href = base + '#' + s[0];
-      a.target = '_top';
-      if (s[0] === current) a.className = 'cp-active';
-      a.innerHTML = '<span class="cp-dot" style="background:' + s[2] + '"></span>' + s[1];
-      bar.appendChild(a);
+      [links, menu.lastChild].forEach(function (into) {
+        var a = document.createElement('a');
+        a.href = base + s[0];
+        a.target = '_top';
+        a.textContent = s[1];
+        if (s[2].indexOf(current) >= 0) a.setAttribute('aria-current', 'true');
+        into.appendChild(a);
+      });
     });
+    bar.appendChild(links);
+    bar.appendChild(menu);
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.open = false; });
 
     // Previous and next within this page's section.
     var at = findPage();
@@ -185,7 +155,7 @@
           pa.target = '_top';
           pa.title = 'Previous: ' + prev[1];
           pa.setAttribute('aria-label', pa.title);
-          pa.textContent = '\u2039 Previous';
+          pa.innerHTML = '\u2039 <span class="cp-word">Previous</span>';
           arrows.appendChild(pa);
         }
         if (next) {
@@ -195,11 +165,11 @@
           na.target = '_top';
           na.title = 'Next: ' + next[1];
           na.setAttribute('aria-label', na.title);
-          na.textContent = 'Next \u203A';
+          na.innerHTML = '<span class="cp-word">Next</span> \u203A';
           arrows.appendChild(na);
         }
-        if (prev || next) bar.appendChild(arrows);
-      } else if (prev || next) {
+        if (prev || next) { links.appendChild(arrows); bar.classList.add('cp-has-arrows'); }
+      } else if ((prev || next) && !front) {   // cp-page pages carry their own next step
         var strip = document.createElement('nav');
         strip.className = 'cp-pn';
         strip.setAttribute('aria-label', 'Previous and next');
@@ -218,13 +188,14 @@
     // forward or slide-list controls, lands on the slide. Route those by position.
     if (document.getElementById('impress')) {
       window.addEventListener('click', function (e) {
-        var targets = bar.querySelectorAll('a');
+        var targets = bar.querySelectorAll('a, summary');
         var tools = document.querySelectorAll('#impress-toolbar button, #impress-toolbar select');
         targets = Array.prototype.slice.call(targets).concat(Array.prototype.slice.call(tools));
         for (var k = 0; k < targets.length; k++) {
           var t = targets[k];
           if (t === e.target || t.contains(e.target)) return;
           var r = t.getBoundingClientRect();
+          if (!r.width) continue;   // in the closed Menu
           if (e.clientX >= r.left && e.clientX <= r.right &&
               e.clientY >= r.top && e.clientY <= r.bottom) {
             e.preventDefault();
@@ -291,16 +262,30 @@
     // Pages that are one full-screen embed (the Canva infographics) would push
     // their bottom edge off screen; shrink those frames by the bar's height.
     var frames = document.querySelectorAll('iframe');
-    for (var i = 0; i < frames.length; i++) {
+    for (var i = 0; !front && i < frames.length; i++) {
       if (frames[i].offsetHeight >= window.innerHeight - 1) {
         frames[i].style.height = 'calc(100vh - ' + bar.offsetHeight + 'px)';
       }
     }
   }
 
+  // The page layouts below measure the bar, so its styles must be in first.
+  function start() {
+    if (document.querySelector('link[href$="css/bar.css"]')) return build();
+    var fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap';
+    var sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = base + 'css/bar.css';
+    sheet.onload = sheet.onerror = build;
+    document.head.appendChild(fonts);
+    document.head.appendChild(sheet);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
+    document.addEventListener('DOMContentLoaded', start);
   } else {
-    build();
+    start();
   }
 })();

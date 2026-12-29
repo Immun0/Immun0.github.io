@@ -5,6 +5,14 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://core-principles.com/Genomics/index.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://core-principles.com/FlowCytometry/index.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://core-principles.com/Cytometry%20-%20A%20Guided%20Journey/index.html</loc>
     <priority>0.9</priority>
   </url>

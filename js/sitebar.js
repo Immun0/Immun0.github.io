@@ -23,6 +23,25 @@
   // only a page opened on its own draws one.
   if (window.self !== window.top) return;
 
+  // Visitor tracking for any page that doesn't already carry it, so every page
+  // with the bar is counted, once, including rebuilt R course chapters. The tag
+  // is the one in the other pages' <head>; js/pulse.js explains the events.
+  // Panels inside a series page stop above: their series page counts the visit.
+  function add(src) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+  if (typeof window.gtag !== 'function') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-L0R9PC0Y3Y');
+    add('https://www.googletagmanager.com/gtag/js?id=G-L0R9PC0Y3Y');
+  }
+  if (!document.querySelector('script[src$="pulse.js"]')) add(base + 'js/pulse.js');
+
   var sections = [
     ['Genomics/index.html', 'Genomics', ['genomics']],
     ['FlowCytometry/index.html', 'Flow cytometry', ['flow', 'r-analysis', 'mass']],

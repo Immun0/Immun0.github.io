@@ -6,6 +6,7 @@
    Use, in each page's <head>, after the gtag snippet, with the path
    adjusted to the page's depth:
      <script defer src="../js/pulse.js"></script>
+   Pages that carry the site bar but not this line get both from js/sitebar.js.
 
    A 30 s tick counts only when:
      - the tab is visible, and

@@ -6,6 +6,7 @@
    Use, in each page's <head>, after the gtag snippet, with the path
    adjusted to the page's depth:
      <script defer src="../js/pulse.js"></script>
+   Pages that carry the site bar but not this line get both from js/sitebar.js.
 
    A 30 s tick counts only when:
      - the tab is visible, and
@@ -18,7 +19,8 @@
 
    Key events (added 2026-12-15): read_3min, once, at 3 attended minutes on
    a page; deck_open, once, when the reader clicks into an embedded frame;
-   guide_open, on the main page only, a click into any page of this site;
+   guide_open, on the main page and, since December 2026, the three
+   pages that list the guides, a click into any guide on this site;
    fundamentals_end, once per page load, on reaching the SUMMARY slide of Fundamentals.
    All four are marked as key events in Analytics (property cytometry github). */
 (function () {
@@ -90,13 +92,14 @@
     if (summary && summary.classList.contains('present')) sendEnd();
   }
 
-  // On the main page, a click into any guide on this site.
+  // On the main page and the pages that list the guides, a click into any guide on this site.
   var path = location.pathname.replace(/index\.html$/, '');
-  if (path === '/') {
+  var LISTS = ['/', '/Genomics/', '/FlowCytometry/', '/Find/'];
+  if (LISTS.indexOf(path) >= 0) {
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || a.host !== location.host) return;
-      if (a.pathname.replace(/index\.html$/, '') === path) return; // same page
+      if (LISTS.indexOf(a.pathname.replace(/index\.html$/, '')) >= 0) return; // a list, not a guide
       gtag('event', 'guide_open', {
         link_url: a.pathname,
         link_text: (a.textContent || '').trim().slice(0, 100),

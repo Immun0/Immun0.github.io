@@ -171,3 +171,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .fork img{width:100%;height:240px;object-fit:cover}
 @media (max-width:1060px){.cp-front:not(:has(.cp-bar))::before,.cp-page:not(:has(.cp-bar))::before{height:70px}}
 @media (max-width:760px){.fork img{height:auto;aspect-ratio:200/236}}
+.set{font-size:31px;margin:34px 0 10px}.set:first-child{margin-top:0}
+.fr>a img{width:100%}
+.big+.ref,.ref.one+.pair{margin-top:34px}

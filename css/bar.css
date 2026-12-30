@@ -2,7 +2,8 @@
    js/sitebar.js draws on every page. Change a colour here and it changes everywhere;
    a dark version would be a second set of these values. */
 :root{
-  --cp-page:#D9D9D9;      /* behind everything */
+  --cp-page:#FFFFFF;      /* behind everything, so the grey sheets stand out */
+  --cp-grey:#D9D9D9;      /* the archive, and behind an embed while it loads */
   --cp-paper:#FFFFFF;     /* white panels, the bar */
   --cp-text:#3D3D3D;
   --cp-title:#114D90;     /* titles and links */
@@ -57,11 +58,36 @@
   .cp-menu{display:block}
 }
 @media (max-width:480px){.cp-arrows .cp-word{display:none}.cp-arrows a{font-size:26px;line-height:1;padding:4px 6px}.cp-arrows{gap:4px}}
-.cp-pn{display:flex;justify-content:space-between;gap:16px;clear:both;box-sizing:border-box;max-width:960px;margin:40px auto 24px;padding:16px;border-top:1px solid var(--cp-line);font-family:var(--cp-body)}
-.cp-pn a{display:flex;flex-direction:column;gap:2px;max-width:45%;color:var(--cp-title);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}
-.cp-pn a:hover .cp-pn-title{text-decoration:underline}
-.cp-pn .cp-next{margin-left:auto;text-align:right}
-.cp-pn .cp-pn-label{font-size:15px;font-weight:500;color:var(--cp-text)}
-@media (max-width:640px){.cp-pn{flex-direction:column}.cp-pn a{max-width:100%}}
-/* One logo to a page: the animation sets carry a badge of their own beside their title. */
-.app>header>a[aria-label="Core Principles home"]{display:none!important}
+/* The way on from an animation: the same yellow block as the next step on every other page. */
+.cp-pn{display:flex;justify-content:space-between;align-items:center;gap:16px;clear:both;box-sizing:border-box;max-width:960px;margin:32px auto;padding:0 16px;font-family:var(--cp-body)}
+.cp-pn a{display:flex;flex-direction:column;gap:4px;max-width:45%;color:var(--cp-title);text-decoration:none;font-size:17px;font-weight:600;line-height:1.3}
+.cp-pn a:hover .cp-pn-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cp-pn a:focus-visible{outline:3px solid var(--cp-orange);outline-offset:3px}
+.cp-pn .cp-next{margin-left:auto;background:var(--cp-yellow);border-radius:6px;padding:16px 20px 18px}
+.cp-pn .cp-next .cp-pn-title{font:700 32px/1 var(--cp-display)}
+.cp-pn .cp-pn-label{font-size:16px;font-weight:600;color:var(--cp-text)}
+@media (max-width:640px){.cp-pn{flex-direction:column-reverse;align-items:stretch}.cp-pn a{max-width:100%}.cp-pn .cp-next{margin:0}}
+
+/* The animation sets: one logo to a page, titles and step buttons as on the rest of the site. */
+.app>header>a[aria-label="Core Principles home"],.brand-badge{display:none!important}
+.app>header{box-shadow:none!important;border-bottom:1px solid var(--cp-line);padding:12px 16px!important}
+.app>header .title{font:700 32px/1 var(--cp-display)!important;color:var(--cp-title)!important}
+.app>header .chip{border:2px solid var(--cp-blue)!important;border-radius:6px!important;padding:7px 12px 7px 7px!important;font:600 15px/1.2 var(--cp-body)!important;color:var(--cp-title)!important;background:var(--cp-paper)!important;flex:none}
+.app>header .chip .num{background:var(--cp-grey)!important;color:var(--cp-title)!important;border-radius:4px!important}
+.app>header .chip.active{background:var(--cp-blue)!important;color:var(--cp-on-dark)!important}
+.app>header .chip.active .num{background:var(--cp-yellow)!important;color:var(--cp-on-colour)!important}
+.app>header .arrow{border-radius:6px!important}
+.app>header :focus-visible{outline:3px solid var(--cp-orange);outline-offset:2px}
+.app~.deck-summary{font-family:var(--cp-body)!important;font-size:18px}
+@media (max-width:760px){
+  .app>header{flex-wrap:wrap;gap:10px!important}
+  .app>header .title{font-size:27px!important;flex:1 0 100%!important}
+  .app>header .steps{margin:0!important;flex-wrap:nowrap!important;width:100%}
+  .app>header .arrow{flex:none}
+  .app>header #chips{flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:4px}
+}
+
+/* The impress decks' own controls, and the key list they show for a few seconds at the start. */
+#impress-toolbar{position:fixed!important;left:16px;bottom:16px;z-index:1000;display:flex;gap:6px}
+#impress-toolbar button,#impress-toolbar select{height:36px;min-width:36px;border:2px solid var(--cp-blue);border-radius:6px;background:var(--cp-paper);color:var(--cp-title);font:600 15px/1 var(--cp-body)}
+#impress-help{position:fixed;left:16px;bottom:64px;z-index:999;padding:10px 14px;border-radius:6px;background:var(--cp-paper);font:15px/1.4 var(--cp-body);color:var(--cp-text)}

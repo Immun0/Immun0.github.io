@@ -19,9 +19,14 @@
   var base = script.src.replace(/js\/sitebar\.js(\?.*)?$/, '');
   var current = script.getAttribute('data-section');
 
-  // An animation panel shown inside its series page gets that page's bar;
+  // An animation panel shown inside its series page gets that page's bar and logo;
   // only a page opened on its own draws one.
-  if (window.self !== window.top) return;
+  if (window.self !== window.top) {
+    var noBadge = document.createElement('style');
+    noBadge.textContent = '.brand-badge{display:none!important}';
+    document.head.appendChild(noBadge);
+    return;
+  }
 
   // Visitor tracking for any page that doesn't already carry it, so every page
   // with the bar is counted, once, including rebuilt R course chapters. The tag
@@ -115,17 +120,92 @@
     ['OHRI Research Day 2021/index.html', 'Mass Cytometry Service, Research Day 2021']
   ];
 
-  // This page's place in the list, or -1.
-  function findPage() {
-    var here = location.href.split('#')[0].split('?')[0];
-    if (here.indexOf(base) !== 0) return -1;
+  // An address as the list writes it: from the site's root, decoded. Null if it isn't on this site.
+  function relative(href) {
+    href = href.split('#')[0].split('?')[0];
+    if (href.indexOf(base) !== 0) return null;
     var rel;
-    try { rel = decodeURIComponent(here.slice(base.length)); } catch (e) { return -1; }
-    if (rel === '' || /\/$/.test(rel)) rel += 'index.html';
-    for (var n = 0; n < series.length; n++) {
-      if (series[n] && series[n][0] === rel) return n;
+    try { rel = decodeURIComponent(href.slice(base.length)); } catch (e) { return null; }
+    return rel === '' || /\/$/.test(rel) ? rel + 'index.html' : rel;
+  }
+
+  // An entry's place in a list of [address, title], or -1.
+  function placeIn(list, rel) {
+    for (var n = 0; n < list.length; n++) {
+      if (list[n] && list[n][0] === rel) return n;
     }
     return -1;
+  }
+
+  // "Where are you starting?" on a subject page. Clicking a step remembers that goal's steps for
+  // this tab, and every page on the path then says which step it is and leads to the next one.
+  function followPaths() {
+    document.querySelectorAll('.goal').forEach(function (goal) {
+      goal.addEventListener('click', function (e) {
+        if (!e.target.closest('.steps a')) return;
+        var steps = Array.prototype.map.call(goal.querySelectorAll('.steps a'), function (a) {
+          return [relative(a.href), a.querySelector('b').textContent, a.querySelector('small').textContent,
+                  relative(a.querySelector('img').src)];
+        });
+        try {
+          sessionStorage.setItem('cp-path', JSON.stringify({
+            goal: goal.querySelector('label').textContent, from: relative(location.href), steps: steps
+          }));
+        } catch (err) {}   // private windows can refuse storage; the links still work
+      });
+    });
+  }
+
+  function currentPath() {
+    var path = null;
+    try { path = JSON.parse(sessionStorage.getItem('cp-path')); } catch (e) {}
+    if (path) path.at = placeIn(path.steps, relative(location.href));
+    return path && path.at >= 0 ? path : null;
+  }
+
+  // On a page with its own frame: a line above the title, and the yellow card points along the path.
+  function showPath(path) {
+    var line = document.createElement('p');
+    line.className = 'cp-path';
+    line.innerHTML = '<a></a> <span></span>';
+    line.firstChild.href = base + path.from;
+    line.firstChild.textContent = path.goal;
+    line.lastChild.textContent = 'Step ' + (path.at + 1) + ' of ' + path.steps.length;
+    document.querySelector('main').insertAdjacentElement('beforebegin', line);
+    var card = document.querySelector('.next'), step = path.steps[path.at + 1];
+    if (!card) return;
+    if (!step) {
+      card.href = base + path.from;
+      card.querySelector('small').textContent = 'Next step';
+      card.querySelector('b').textContent = 'Choose another starting point';
+      card.querySelector('.txt span').textContent = 'This was step ' + path.steps.length + ' of ' + path.steps.length;
+      return;
+    }
+    card.href = base + step[0].split('/').map(encodeURIComponent).join('/');
+    card.querySelector('small').textContent = 'Next, step ' + (path.at + 2) + ' of ' + path.steps.length;
+    card.querySelector('b').textContent = step[1];
+    card.querySelector('.txt span').textContent = step[2];
+    var img = card.querySelector('img');
+    img.removeAttribute('width');
+    img.removeAttribute('height');
+    img.src = base + step[3];
+  }
+
+  // The row of section links on a long page: underline the section in view.
+  function markSection() {
+    var links = document.querySelectorAll('.jump a');
+    if (!links.length || !window.IntersectionObserver) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.hash === '#' + e.target.id;
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on) a.parentNode.scrollTo({ left: a.offsetLeft - 40 });
+        });
+      });
+    }, { rootMargin: '-15% 0px -80% 0px' });
+    links.forEach(function (a) { seen.observe(document.querySelector(a.hash)); });
   }
 
   function pageLink(entry, label, cls) {
@@ -174,9 +254,14 @@
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.open = false; });
 
     // Previous and next within this page's section.
-    var at = findPage();
+    var at = placeIn(series, relative(location.href));
+    var path = currentPath();
     if (at >= 0) {
       var prev = series[at - 1], next = series[at + 1];
+      if (path) {
+        prev = path.steps[path.at - 1];
+        next = path.steps[path.at + 1] || [path.from, 'Choose another starting point'];
+      }
       // Slide decks (impress.js, and remark/xaringan with its #source) fill
       // the screen, so a strip at the foot could never be reached.
       if (document.getElementById('impress') || document.querySelector('textarea#source')) {
@@ -208,7 +293,8 @@
         strip.className = 'cp-pn';
         strip.setAttribute('aria-label', 'Previous and next');
         if (prev) strip.appendChild(pageLink(prev, 'Previous', 'cp-prev'));
-        if (next) strip.appendChild(pageLink(next, 'Next', 'cp-next'));
+        if (next) strip.appendChild(pageLink(next, path && path.steps[path.at + 1] ?
+          'Next, step ' + (path.at + 2) + ' of ' + path.steps.length : 'Next step', 'cp-next'));
         // readthedown pages (the CyTOF guide) keep their text in #content,
         // beside a fixed sidebar; put the strip there so it is not hidden.
         (document.getElementById('content') || document.body).appendChild(strip);
@@ -216,6 +302,9 @@
     }
 
     document.body.insertBefore(bar, document.body.firstChild);
+    followPaths();
+    markSection();
+    if (path && front) showPath(path);
 
     // Impress decks: Chrome hit-tests the 3D-transformed slides before anything
     // drawn over them, so a click on a bar link, or on the deck's own back,
@@ -286,13 +375,6 @@
       window.addEventListener('resize', fitBook);
     }
 
-    // The animation panels pin a round logo to the top left; drop it below the bar.
-    var badges = document.querySelectorAll('.brand-badge');
-    for (var j = 0; j < badges.length; j++) {
-      // 'important' because the panels' own rule for it is !important.
-      badges[j].style.setProperty('top', (parseFloat(getComputedStyle(badges[j]).top) + bar.offsetHeight) + 'px', 'important');
-    }
-
     // Pages that are one full-screen embed (the Canva infographics) would push
     // their bottom edge off screen; shrink those frames by the bar's height.
     var frames = document.querySelectorAll('iframe');
@@ -308,7 +390,7 @@
     if (document.querySelector('link[href$="css/bar.css"]')) return build();
     var fonts = document.createElement('link');
     fonts.rel = 'stylesheet';
-    fonts.href = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Economica:wght@700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap';
     var sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
     sheet.href = base + 'css/bar.css';

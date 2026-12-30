@@ -30,65 +30,116 @@
 </head>
 <body class="cp-page">
 <main>
-<div class="subj teal"><div class="wrap"><h1>Flow cytometry</h1><p>From a first introduction through to applied technique and data analysis. <a href="../Genomics/index.html">Go to genomics instead</a></p></div></div>
-<div class="band blue"><div class="wrap start"><h2>Where are you starting?</h2><ul>
-  <li><b>I’m new to flow cytometry</b><ol><li><a href="../WhatIsFlowCytometry/index.html">What is flow cytometry?</a></li><li><a href="../CytometerSubsystems/index.html">The cytometer subsystems</a></li><li><a href="../MarkerToSignal/index.html">From marker to signal</a></li><li><a href="../Cytometry%20-%20A%20Guided%20Journey/index.html">Cytometry: a guided journey</a></li></ol></li>
-  <li><b>I’m designing a multicolour panel</b><ol><li><a href="../Practically/PanelDesign/index.html">Practically... Panel design</a></li><li><a href="../SpectralOverlap/index.html">Fluorescence and spectral overlap</a></li><li><a href="../AntibodyTitration/index.html">Titrate your antibodies</a></li><li><a href="../FlowControls/index.html">Flow cytometry controls</a></li></ol></li>
-  <li><b>I’m preparing for a sort</b><ol><li><a href="../Practically/SamplePrep/index.html">Practically... Sample preparation</a></li><li><a href="../Practically/Sorting/index.html">Practically... Sorting</a></li><li><a href="../ReadyToSort/index.html">Ready to sort?</a></li></ol></li>
-  <li><b>I have data to analyse</b><ol><li><a href="../DataPlots/index.html">Data plots and when to use them</a></li><li><a href="../FlowJoTraining1.html">Introduction to FlowJo</a></li><li><a href="../CytometryInR/index.html">Analysing cytometry data with R</a></li></ol></li>
-  <li><b>I’m preparing a figure or a paper</b><ol><li><a href="../Practically/Data%20Presentation/index.html">Practically... Data</a></li><li><a href="../PresentingData/index.html">Presenting cytometry data</a></li><li><a href="../DataPlots/index.html">Data plots and when to use them</a></li></ol></li>
-</ul></div></div>
-<div class="wrap row"><header class="lay"><small>Tier 0</small><h2>Before the Journey</h2><p>New to flow cytometry? Start with these.</p></header><div><a class="big" href="../WhatIsFlowCytometry/index.html"><picture><source media="(max-width:760px)" srcset="../Images/site/strip-p.jpg" width="1666" height="265"><img src="../Images/site/strip.jpg" alt="Five steps from sample to data: your sample, single file, laser interrogation, signal detected, population revealed" width="1666" height="618"></picture><b>What is flow cytometry?</b><span>What the technique measures, how the instrument works, and what the data looks like.</span><small>Infographic, 1 page</small></a><ul class="ref">
-  <li><a href="../CytometerSubsystems/index.html"><b>The cytometer subsystems</b><span>Three systems, one cell at a time: cells go in, numbers come out.</span></a></li>
-  <li><a href="../MarkerToSignal/index.html"><b>From marker to signal</b><span>How a protein you can’t see becomes a dot you can count.</span></a></li>
-  <li><a href="../WhyControlsExist/index.html"><b>Why controls exist</b><span>Each one answers a question your stained sample can’t answer by itself.</span></a></li>
+<div class="subj teal"><div class="wrap"><h1>Flow cytometry</h1><p>From a first introduction through to applied technique and data analysis. <a href="../Genomics/index.html">Go to genomics instead</a></p></div><img src="../Images/site/front-flow.svg" alt="" width="690" height="262"></div>
+<section class="paths"><div class="wrap"><h2 id="start">Where are you starting?</h2>
+<div class="goals" role="radiogroup" aria-labelledby="start">
+<div class="goal"><input type="radio" name="goal" id="goal1" checked><label for="goal1">I’m new to flow cytometry</label>
+<ol class="steps">
+  <li class="tall"><a href="../WhatIsFlowCytometry/index.html"><img loading="lazy" src="../Images/cards/WhatIsFlowCytometry.webp" alt="" width="480" height="640"><b>What is flow cytometry?</b><small>Infographic</small></a></li>
+  <li class="tall"><a href="../CytometerSubsystems/index.html"><img loading="lazy" src="../Images/cards/CytometerSubsystems.webp" alt="" width="480" height="640"><b>The cytometer subsystems</b><small>Infographic</small></a></li>
+  <li class="tall"><a href="../MarkerToSignal/index.html"><img loading="lazy" src="../Images/cards/MarkerToSignal.webp" alt="" width="480" height="640"><b>From marker to signal</b><small>Infographic</small></a></li>
+  <li class="wide"><a href="../Cytometry%20-%20A%20Guided%20Journey/index.html"><img loading="lazy" src="../Images/site/journey.jpg" alt="" width="720" height="405"><b>Cytometry: a guided journey</b><small>Seminar, 73 slides</small></a></li>
+</ol></div>
+<div class="goal"><input type="radio" name="goal" id="goal2"><label for="goal2">I’m designing a multicolour panel</label>
+<ol class="steps">
+  <li class="wide"><a href="../Practically/PanelDesign/index.html"><img loading="lazy" src="../Images/site/panel.jpg" alt="" width="720" height="405"><b>Practically... Panel design</b><small>Course, 53 slides</small></a></li>
+  <li class="tall"><a href="../SpectralOverlap/index.html"><img loading="lazy" src="../Images/cards/SpectralOverlap.webp" alt="" width="480" height="640"><b>Fluorescence and spectral overlap</b><small>Infographic</small></a></li>
+  <li class="tall"><a href="../AntibodyTitration/index.html"><img loading="lazy" src="../Images/cards/AntibodyTitration.webp" alt="" width="480" height="640"><b>Titrate your antibodies</b><small>Infographic</small></a></li>
+  <li class="tall"><a href="../FlowControls/index.html"><img loading="lazy" src="../Images/cards/FlowControls.webp" alt="" width="480" height="640"><b>Flow cytometry controls</b><small>Infographic</small></a></li>
+</ol></div>
+<div class="goal"><input type="radio" name="goal" id="goal3"><label for="goal3">I’m preparing for a sort</label>
+<ol class="steps">
+  <li class="wide"><a href="../Practically/SamplePrep/index.html"><img loading="lazy" src="../Images/site/prep.jpg" alt="" width="720" height="405"><b>Practically... Sample preparation</b><small>Course, 33 slides</small></a></li>
+  <li class="wide"><a href="../Practically/Sorting/index.html"><img loading="lazy" src="../Images/site/sort.jpg" alt="" width="720" height="405"><b>Practically... Sorting</b><small>Course, 52 slides</small></a></li>
+  <li class="tall"><a href="../ReadyToSort/index.html"><img loading="lazy" src="../Images/cards/ReadyToSort.webp" alt="" width="480" height="640"><b>Ready to sort?</b><small>Infographic</small></a></li>
+</ol></div>
+<div class="goal"><input type="radio" name="goal" id="goal4"><label for="goal4">I have data to analyse</label>
+<ol class="steps">
+  <li class="tall"><a href="../DataPlots/index.html"><img loading="lazy" src="../Images/cards/DataPlots.webp" alt="" width="480" height="640"><b>Data plots and when to use them</b><small>Infographic</small></a></li>
+  <li class="wide"><a href="../FlowJoTraining1.html"><img loading="lazy" src="../Images/cards/FlowJoTraining1.webp" alt="" width="720" height="405"><b>Introduction to FlowJo</b><small>Recording, 3 h 15 min</small></a></li>
+  <li class="wide"><a href="../CytometryInR/index.html"><img loading="lazy" src="../Images/site/r.jpg" alt="" width="720" height="405"><b>Analysing cytometry data with R</b><small>Course, 16 chapters</small></a></li>
+</ol></div>
+<div class="goal"><input type="radio" name="goal" id="goal5"><label for="goal5">I’m preparing a figure or a paper</label>
+<ol class="steps">
+  <li class="wide"><a href="../Practically/Data%20Presentation/index.html"><img loading="lazy" src="../Images/site/data.jpg" alt="" width="720" height="405"><b>Practically... Data</b><small>Course, 45 slides</small></a></li>
+  <li class="tall"><a href="../PresentingData/index.html"><img loading="lazy" src="../Images/cards/PresentingData.webp" alt="" width="480" height="640"><b>Presenting cytometry data</b><small>Infographic</small></a></li>
+  <li class="tall"><a href="../DataPlots/index.html"><img loading="lazy" src="../Images/cards/DataPlots.webp" alt="" width="480" height="640"><b>Data plots and when to use them</b><small>Infographic</small></a></li>
+</ol></div>
+</div></div></section>
+<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#before">Before the Journey</a><a href="#journey">Guided Journey</a><a href="#practically">Practically...</a><a href="#analysis">Analysing your data</a><a href="#library">Support Library</a><a href="#mass">Mass cytometry</a></div></nav>
+<section class="sec" id="before"><div class="wrap"><header><h2>Before the Journey <small>Tier 0</small></h2><p>New to flow cytometry? Start with these.</p></header>
+<ul class="cards">
+  <li class="card tall"><a href="../WhatIsFlowCytometry/index.html"><img loading="lazy" src="../Images/cards/WhatIsFlowCytometry.webp" alt="" width="480" height="640"><span class="txt"><b>What is flow cytometry?</b><span>What the technique measures, how the instrument works, and what the data looks like.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../CytometerSubsystems/index.html"><img loading="lazy" src="../Images/cards/CytometerSubsystems.webp" alt="" width="480" height="640"><span class="txt"><b>The cytometer subsystems</b><span>Three systems, one cell at a time: cells go in, numbers come out.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../MarkerToSignal/index.html"><img loading="lazy" src="../Images/cards/MarkerToSignal.webp" alt="" width="480" height="640"><span class="txt"><b>From marker to signal</b><span>How a protein you can’t see becomes a dot you can count.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../WhyControlsExist/index.html"><img loading="lazy" src="../Images/cards/WhyControlsExist.webp" alt="" width="480" height="640"><span class="txt"><b>Why controls exist</b><span>Each one answers a question your stained sample can’t answer by itself.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../FlowCytometryVisit/index.html"><img loading="lazy" src="../Images/cards/FlowCytometryVisit.webp" alt="" width="480" height="640"><span class="txt"><b>A first look at flow cytometry</b><span>Three animations by Fernando Ortiz: how a flow cytometer differs from a microscope, how it sees cells, and the machine in motion.</span><small>Animation, 3 parts</small></span></a></li>
 </ul>
-<a class="it " href="../FlowCytometryVisit/index.html"><img loading="lazy" src="../Images/site/first.jpg" alt="" width="720" height="405"><span><b>A first look at flow cytometry</b><span>Three animations by Fernando Ortiz: how a flow cytometer differs from a microscope, how it sees cells, and the machine in motion.</span><small>Animation, 3 parts</small></span></a>
-</div></div>
-<div class="band blue"><div class="wrap row"><header class="lay"><small>Tier 1</small><h2>Guided Journey</h2><p>The core ideas, following your sample from tube to data.</p></header><div><a class="it lead" href="../Cytometry%20-%20A%20Guided%20Journey/index.html"><img loading="lazy" src="../Images/site/journey.jpg" alt="" width="720" height="405"><span><b>Cytometry: a guided journey</b><span>A narrative walkthrough of core cytometry concepts, built for researchers coming to flow cytometry for the first time.</span><small>Seminar, 73 slides</small></span></a>
-<a class="also " href="../Fundamentals_of_Flow_Cytometry.html"><b>Fundamentals of flow cytometry</b><span>Light scatter, fluorescence detection, instrument design, and how it all translates to your data.</span><small>Seminar, 99 slides</small></a>
-</div></div></div>
-<div class="band ink"><div class="wrap"><header class="lay"><small>Tier 2</small><h2>Practically...</h2><p>Applied courses, for when you’re about to run the experiment.</p></header><div class="cov">
-<a href="../Practically/SamplePrep/index.html"><img loading="lazy" src="../Images/site/prep.jpg" alt="" width="720" height="405"><b>Sample preparation</b><span>What your cells need before they reach the instrument: dissociation, viability, fixation and storage.</span><small>Course, 33 slides</small></a><a href="../Practically/PanelDesign/index.html"><img loading="lazy" src="../Images/site/panel.jpg" alt="" width="720" height="405"><b>Panel design</b><span>Fluorochrome selection, compensation strategy and spillover management for multicolour panels.</span><small>Course, 53 slides</small></a><a href="../Practically/Titrations/index.html"><img loading="lazy" src="../Images/site/titr.jpg" alt="" width="720" height="405"><b>Titrations</b><span>Why untitrated antibodies undermine your data, and how to titrate before committing to a panel.</span><small>Course, 36 slides</small></a><a href="../Practically/Sorting/index.html"><img loading="lazy" src="../Images/site/sort.jpg" alt="" width="720" height="405"><b>Sorting</b><span>Planning and executing a sort: preparation, tube setup, post-sort viability and yield.</span><small>Course, 52 slides</small></a><a href="../Practically/Data%20Presentation/index.html"><img loading="lazy" src="../Images/site/data.jpg" alt="" width="720" height="405"><b>Data</b><span>How to present flow cytometry data clearly in papers and talks.</span><small>Course, 45 slides</small></a><a href="../Practically/Pitfalls/index.html"><img loading="lazy" src="../Images/site/pit.jpg" alt="" width="720" height="405"><b>Pitfalls</b><span>The most common mistakes in flow experiments, and how to design around them from the start.</span><small>Course, 78 slides</small></a></div></div></div>
-<div class="band white" id="analysis"><div class="wrap"><header class="lay"><small>Analysis</small><h2>Analysing your data</h2><p>For when your files are off the cytometer.</p></header><a class="it lead" href="../CytometryInR/index.html"><img loading="lazy" src="../Images/site/r.jpg" alt="" width="720" height="405"><span><b>Analysing cytometry data with R</b><span>A complete practical course built on Bioconductor tools, from installing R through to publication figures, with the course dataset provided.</span><small>Course, 16 chapters</small></span></a>
-<h3 class="set">FlowJo</h3><ul class="ref">
-  <li><a href="../FlowJoTraining1.html"><b>Introduction to FlowJo</b><span>Importing data, building gating hierarchies, and extracting statistics.</span></a></li>
-  <li><a href="../FlowJoTraining2.html"><b>High parameter analysis in FlowJo</b><span>Dimensionality reduction, tSNE and UMAP, for researchers moving beyond conventional gating.</span></a></li>
+</div></section>
+<section class="sec" id="journey"><div class="wrap"><header><h2>Guided Journey <small>Tier 1</small></h2><p>The core ideas, following your sample from tube to data.</p></header>
+<div class="mixed">
+<div class="card wide lead"><a href="../Cytometry%20-%20A%20Guided%20Journey/index.html"><img loading="lazy" src="../Images/site/journey.jpg" alt="" width="720" height="405"><span class="txt"><b>Cytometry: a guided journey</b><span>A narrative walkthrough of core cytometry concepts, built for researchers coming to flow cytometry for the first time.</span><small>Seminar, 73 slides</small></span></a></div>
+<ul class="cards one-up rows">
+  <li class="card wide"><a href="../Fundamentals_of_Flow_Cytometry.html"><img loading="lazy" src="../Images/cards/Fundamentals.webp" alt="" width="960" height="540"><span class="txt"><b>Fundamentals of flow cytometry</b><span>Light scatter, fluorescence detection, instrument design, and how it all translates to your data.</span><small>Seminar, 99 slides</small></span></a></li>
 </ul>
-<p class="more">Choosing a plot, or making a figure? See <a href="../DataPlots/index.html">Data plots and when to use them</a> and <a href="../PresentingData/index.html">Presenting cytometry data</a>.</p></div></div>
-<div class="wrap row"><header class="lay"><small>Tier 3</small><h2>Support Library</h2><p>Sheets to keep at the bench or beside your analysis.</p></header><div><h3 class="set">Preparing your experiment</h3><ul class="ref">
-  <li><a href="../SamplePrepGuide/index.html"><b>Sample prep decision guide</b><span>What to do, based on your tissue type, fixation needs and downstream assay.</span></a></li>
-  <li><a href="../FixAndPerm/index.html"><b>Fixation and permeabilisation</b><span>The chemistry, the options, and the consequences for staining.</span></a></li>
-  <li><a href="../AntibodyTitration/index.html"><b>Titrate your antibodies</b><span>Find the amount that separates positive cells from negative best.</span></a></li>
-  <li><a href="../ReadyToSort/index.html"><b>Ready to sort?</b><span>Choose the goal, nozzle and tubes before the day, not at the machine.</span></a></li>
+</div>
+</div></section>
+<section class="sec" id="practically"><div class="wrap"><header><h2>Practically... <small>Tier 2</small></h2><p>Applied courses, for when you’re about to run the experiment.</p></header>
+<ul class="cards three rows">
+  <li class="card wide"><a href="../Practically/SamplePrep/index.html"><img loading="lazy" src="../Images/site/prep.jpg" alt="" width="720" height="405"><span class="txt"><b>Sample preparation</b><span>What your cells need before they reach the instrument: dissociation, viability, fixation and storage.</span><small>Course, 33 slides</small></span></a></li>
+  <li class="card wide"><a href="../Practically/PanelDesign/index.html"><img loading="lazy" src="../Images/site/panel.jpg" alt="" width="720" height="405"><span class="txt"><b>Panel design</b><span>Fluorochrome selection, compensation strategy and spillover management for multicolour panels.</span><small>Course, 53 slides</small></span></a></li>
+  <li class="card wide"><a href="../Practically/Titrations/index.html"><img loading="lazy" src="../Images/site/titr.jpg" alt="" width="720" height="405"><span class="txt"><b>Titrations</b><span>Why untitrated antibodies undermine your data, and how to titrate before committing to a panel.</span><small>Course, 36 slides</small></span></a></li>
+  <li class="card wide"><a href="../Practically/Sorting/index.html"><img loading="lazy" src="../Images/site/sort.jpg" alt="" width="720" height="405"><span class="txt"><b>Sorting</b><span>Planning and executing a sort: preparation, tube setup, post-sort viability and yield.</span><small>Course, 52 slides</small></span></a></li>
+  <li class="card wide"><a href="../Practically/Data%20Presentation/index.html"><img loading="lazy" src="../Images/site/data.jpg" alt="" width="720" height="405"><span class="txt"><b>Data</b><span>How to present flow cytometry data clearly in papers and talks.</span><small>Course, 45 slides</small></span></a></li>
+  <li class="card wide"><a href="../Practically/Pitfalls/index.html"><img loading="lazy" src="../Images/site/pit.jpg" alt="" width="720" height="405"><span class="txt"><b>Pitfalls</b><span>The most common mistakes in flow experiments, and how to design around them from the start.</span><small>Course, 78 slides</small></span></a></li>
 </ul>
-<h3 class="set">Designing your panel</h3><ul class="ref">
-  <li><a href="../FlowControls/index.html"><b>Flow cytometry controls</b><span>Which controls your experiment needs, what each one does, and how to interpret them.</span></a></li>
-  <li><a href="../FluorochromeReference/index.html"><b>Fluorochrome brightness</b><span>Brightness rankings for common fluorochromes, for building a panel.</span></a></li>
-  <li><a href="../SpectralOverlap/index.html"><b>Fluorescence and spectral overlap</b><span>Dyes glow in a spread of colours, so they land in each other’s detectors.</span></a></li>
+</div></section>
+<section class="sec" id="analysis"><div class="wrap"><header><h2>Analysing your data</h2><p>For when your files are off the cytometer.</p></header>
+<div class="mixed">
+<div class="card wide lead"><a href="../CytometryInR/index.html"><img loading="lazy" src="../Images/site/r.jpg" alt="" width="720" height="405"><span class="txt"><b>Analysing cytometry data with R</b><span>A complete practical course built on Bioconductor tools, from installing R through to publication figures, with the course dataset provided.</span><small>Course, 16 chapters</small></span></a></div>
+<ul class="cards two-up rows">
+  <li class="card wide"><a href="../FlowJoTraining1.html"><img loading="lazy" src="../Images/cards/FlowJoTraining1.webp" alt="" width="720" height="405"><span class="txt"><b>Introduction to FlowJo</b><span>Importing data, building gating hierarchies, and extracting statistics.</span><small>Recording, 3 h 15 min</small></span></a></li>
+  <li class="card wide"><a href="../FlowJoTraining2.html"><img loading="lazy" src="../Images/cards/FlowJoTraining2.webp" alt="" width="720" height="405"><span class="txt"><b>High parameter analysis in FlowJo</b><span>Dimensionality reduction, tSNE and UMAP, for researchers moving beyond conventional gating.</span><small>Recording, 2 h 11 min</small></span></a></li>
 </ul>
-<h3 class="set">Understanding the machine</h3><a class="it " href="../Fluidics/index.html"><img loading="lazy" src="../Images/site/fluidics.jpg" alt="" width="720" height="405"><span><b>Flow cytometry fluidics</b><span>How the fluidics get cells precisely to the interrogation point.</span><small>Animation, 5 parts</small></span></a>
-<ul class="ref">
-  <li><a href="../LasersOpticsScatter/index.html"><b>Lasers, optics and scatter</b><span>One cell, one beam, and two directions worth catching light from.</span></a></li>
-  <li><a href="../FilterNotation/index.html"><b>Reading filter notation</b><span>How to decode the notation on your instrument: bandpass, longpass and shortpass.</span></a></li>
-  <li><a href="../SignalDetection/index.html"><b>Signal detection and electronics</b><span>How a flash of light becomes a number you can plot.</span></a></li>
-</ul>
-<h3 class="set">Showing your data</h3><ul class="ref">
-  <li><a href="../DataPlots/index.html"><b>Data plots and when to use them</b><span>What dot plots, histograms and contour plots each show, and when to choose one.</span></a></li>
-  <li><a href="../PresentingData/index.html"><b>Presenting cytometry data</b><span>Could a reader judge your figure, and repeat your experiment?</span></a></li>
-</ul>
-</div></div>
-<div class="wrap row" id="mass"><header class="lay"><small>Archive</small><h2>Mass cytometry</h2><p>The service closed in January 2026. These guides are kept for reference.</p></header><ul class="ref">
-  <li><a href="../How%20To%20CyToF%20-%20The%20OHRI%20guide%20to%20mass%20cytometry.html"><b>The OHRI Guide to Mass Cytometry Projects</b><span>From first contact through to data delivery.</span></a></li>
-  <li><a href="../How_it_works_All_in_One_xaringan.html"><b>How the Helios Works</b><span>Metal-tagged antibody detection, and what instrument design means for sample quality.</span></a></li>
-  <li><a href="../Sample_Preparation_All_in_One_xaringan.html"><b>Preparing Samples for the Helios</b><span>Fixation, barcoding compatibility, and what degrades signal quality.</span></a></li>
-  <li><a href="../How-to_Pamphlets/Choosing%20Mass%20Cytometry%20Antibodies.html"><b>Choosing Antibodies</b><span>Metal conjugation, mass channel selection, and panel design problems unique to CyTOF.</span></a></li>
-  <li><a href="../How-to_Pamphlets/Planning%20Mass%20Cytometry%20Projects.html"><b>Planning Your Project</b><span>Sample numbers, controls and timeline: what to decide before you start staining.</span></a></li>
-  <li><a href="../How-to_Pamphlets/Preparing%20Mass%20Cytometry%20Samples.html"><b>Preparing Your Samples</b><span>Cell counts, viability, cisplatin staining, and freezing for CyTOF.</span></a></li>
-  <li><a href="../How-to_Pamphlets/Spotlight-on-Barcoding.html"><b>Spotlight on Barcoding</b><span>Why barcoding reduces batch effects, and how to implement it.</span></a></li>
-  <li><a href="../How-to_Pamphlets/Gating%20Mass%20Cytometry%20Data.html"><b>Gating Your Data</b><span>Removing doublets and dead cells.</span></a></li>
-  <li><a href="../OHRI%20Research%20Day%202021/index.html"><b>Mass Cytometry Service, Research Day 2021</b><span>The CyTOF service overview presented at OHRI Research Day 2021.</span></a></li>
+</div>
+<p class="more">Choosing a plot, or making a figure? See <a href="../DataPlots/index.html">Data plots and when to use them</a> and <a href="../PresentingData/index.html">Presenting cytometry data</a>.</p>
+</div></section>
+<section class="sec" id="library"><div class="wrap"><header><h2>Support Library <small>Tier 3</small></h2><p>Sheets to keep at the bench or beside your analysis.</p></header>
+<div class="group"><h3>Preparing your experiment</h3><ul class="cards">
+  <li class="card tall"><a href="../SamplePrepGuide/index.html"><img loading="lazy" src="../Images/cards/SamplePrepGuide.webp" alt="" width="480" height="640"><span class="txt"><b>Sample prep decision guide</b><span>What to do, based on your tissue type, fixation needs and downstream assay.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../FixAndPerm/index.html"><img loading="lazy" src="../Images/cards/FixAndPerm.webp" alt="" width="480" height="640"><span class="txt"><b>Fixation and permeabilisation</b><span>The chemistry, the options, and the consequences for staining.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../AntibodyTitration/index.html"><img loading="lazy" src="../Images/cards/AntibodyTitration.webp" alt="" width="480" height="640"><span class="txt"><b>Titrate your antibodies</b><span>Find the amount that separates positive cells from negative best.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../ReadyToSort/index.html"><img loading="lazy" src="../Images/cards/ReadyToSort.webp" alt="" width="480" height="640"><span class="txt"><b>Ready to sort?</b><span>Choose the goal, nozzle and tubes before the day, not at the machine.</span><small>Infographic</small></span></a></li>
 </ul></div>
+<div class="group"><h3>Designing your panel</h3><ul class="cards">
+  <li class="card tall"><a href="../FlowControls/index.html"><img loading="lazy" src="../Images/cards/FlowControls.webp" alt="" width="480" height="640"><span class="txt"><b>Flow cytometry controls</b><span>Which controls your experiment needs, what each one does, and how to interpret them.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../FluorochromeReference/index.html"><img loading="lazy" src="../Images/cards/FluorochromeReference.webp" alt="" width="480" height="640"><span class="txt"><b>Fluorochrome brightness</b><span>Brightness rankings for common fluorochromes, for building a panel.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../SpectralOverlap/index.html"><img loading="lazy" src="../Images/cards/SpectralOverlap.webp" alt="" width="480" height="640"><span class="txt"><b>Fluorescence and spectral overlap</b><span>Dyes glow in a spread of colours, so they land in each other’s detectors.</span><small>Infographic</small></span></a></li>
+</ul></div>
+<div class="group"><h3>Understanding the machine</h3><ul class="cards">
+  <li class="card tall"><a href="../Fluidics/index.html"><img loading="lazy" src="../Images/cards/Fluidics.webp" alt="" width="480" height="640"><span class="txt"><b>Flow cytometry fluidics</b><span>How the fluidics get cells precisely to the interrogation point.</span><small>Animation, 5 parts</small></span></a></li>
+  <li class="card tall"><a href="../LasersOpticsScatter/index.html"><img loading="lazy" src="../Images/cards/LasersOpticsScatter.webp" alt="" width="480" height="640"><span class="txt"><b>Lasers, optics and scatter</b><span>One cell, one beam, and two directions worth catching light from.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../FilterNotation/index.html"><img loading="lazy" src="../Images/cards/FilterNotation.webp" alt="" width="480" height="640"><span class="txt"><b>Reading filter notation</b><span>How to decode the notation on your instrument: bandpass, longpass and shortpass.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../SignalDetection/index.html"><img loading="lazy" src="../Images/cards/SignalDetection.webp" alt="" width="480" height="640"><span class="txt"><b>Signal detection and electronics</b><span>How a flash of light becomes a number you can plot.</span><small>Infographic</small></span></a></li>
+</ul></div>
+<div class="group"><h3>Showing your data</h3><ul class="cards">
+  <li class="card tall"><a href="../DataPlots/index.html"><img loading="lazy" src="../Images/cards/DataPlots.webp" alt="" width="480" height="640"><span class="txt"><b>Data plots and when to use them</b><span>What dot plots, histograms and contour plots each show, and when to choose one.</span><small>Infographic</small></span></a></li>
+  <li class="card tall"><a href="../PresentingData/index.html"><img loading="lazy" src="../Images/cards/PresentingData.webp" alt="" width="480" height="640"><span class="txt"><b>Presenting cytometry data</b><span>Could a reader judge your figure, and repeat your experiment?</span><small>Infographic</small></span></a></li>
+</ul></div>
+</div></section>
+<section class="sec grey" id="mass"><div class="wrap"><header><h2>Mass cytometry <small>Archive</small></h2><p>The service closed in January 2026. These guides are kept for reference.</p></header>
+<ul class="cards">
+  <li class="card tall"><a href="../How%20To%20CyToF%20-%20The%20OHRI%20guide%20to%20mass%20cytometry.html"><img loading="lazy" src="../Images/cards/ArchiveGuide.webp" alt="" width="480" height="640"><span class="txt"><b>The OHRI Guide to Mass Cytometry Projects</b><span>From first contact through to data delivery.</span><small>Guide</small></span></a></li>
+  <li class="card tall"><a href="../How_it_works_All_in_One_xaringan.html"><img loading="lazy" src="../Images/cards/ArchiveHelios.webp" alt="" width="480" height="640"><span class="txt"><b>How the Helios Works</b><span>Metal-tagged antibody detection, and what instrument design means for sample quality.</span><small>Seminar, 23 slides</small></span></a></li>
+  <li class="card tall"><a href="../Sample_Preparation_All_in_One_xaringan.html"><img loading="lazy" src="../Images/cards/ArchivePrep.webp" alt="" width="480" height="640"><span class="txt"><b>Preparing Samples for the Helios</b><span>Fixation, barcoding compatibility, and what degrades signal quality.</span><small>Seminar, 8 slides</small></span></a></li>
+  <li class="card tall"><a href="../How-to_Pamphlets/Choosing%20Mass%20Cytometry%20Antibodies.html"><img loading="lazy" src="../Images/cards/ArchiveAntibodies.webp" alt="" width="480" height="640"><span class="txt"><b>Choosing Antibodies</b><span>Metal conjugation, mass channel selection, and panel design problems unique to CyTOF.</span><small>Pamphlet</small></span></a></li>
+  <li class="card tall"><a href="../How-to_Pamphlets/Planning%20Mass%20Cytometry%20Projects.html"><img loading="lazy" src="../Images/cards/ArchivePlanning.webp" alt="" width="480" height="640"><span class="txt"><b>Planning Your Project</b><span>Sample numbers, controls and timeline: what to decide before you start staining.</span><small>Pamphlet</small></span></a></li>
+  <li class="card tall"><a href="../How-to_Pamphlets/Preparing%20Mass%20Cytometry%20Samples.html"><img loading="lazy" src="../Images/cards/ArchiveSamples.webp" alt="" width="480" height="640"><span class="txt"><b>Preparing Your Samples</b><span>Cell counts, viability, cisplatin staining, and freezing for CyTOF.</span><small>Pamphlet</small></span></a></li>
+  <li class="card tall"><a href="../How-to_Pamphlets/Spotlight-on-Barcoding.html"><img loading="lazy" src="../Images/cards/ArchiveBarcoding.webp" alt="" width="480" height="640"><span class="txt"><b>Spotlight on Barcoding</b><span>Why barcoding reduces batch effects, and how to implement it.</span><small>Pamphlet</small></span></a></li>
+  <li class="card tall"><a href="../How-to_Pamphlets/Gating%20Mass%20Cytometry%20Data.html"><img loading="lazy" src="../Images/cards/ArchiveGating.webp" alt="" width="480" height="640"><span class="txt"><b>Gating Your Data</b><span>Removing doublets and dead cells.</span><small>Pamphlet</small></span></a></li>
+  <li class="card tall"><a href="../OHRI%20Research%20Day%202021/index.html"><img loading="lazy" src="../Images/cards/ArchiveResearchDay.webp" alt="" width="480" height="640"><span class="txt"><b>Mass Cytometry Service, Research Day 2021</b><span>The CyTOF service overview presented at OHRI Research Day 2021.</span><small>Web page</small></span></a></li>
+</ul>
+</div></section>
 </main>
 <div class="act"><div class="wrap"><b>Planning an experiment?</b><a href="https://stemcore.ca">Talk to StemCore before you start</a></div></div>
 <footer><div class="wrap"><p>Core Principles is made by StemCore Laboratories at the Ottawa Hospital Research Institute. Free to use.</p><p>The mass cytometry service closed in January 2026. <a href="../FlowCytometry/index.html#mass">Its guides are kept as an archive</a>.</p></div></footer>

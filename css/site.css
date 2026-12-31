@@ -4,9 +4,12 @@
    Cerebri Sans, which has no free web version.
 
    The rules, so new pages match:
-   - One card, <li class="card">. "tall" is a sheet or an animation (3:4), "wide" is a deck,
+   - One card, <li class="card">. "tall" is an infographic or an animation (4:3), "wide" is a deck,
      course or recording (16:9), and "lead" is the one to take first.
-   - Every card has a picture from the thing itself, a title, a sentence, and its format.
+   - Every card has a picture that shows the one idea in its title, a title, a sentence, and its format.
+     Infographics get a flat drawing on their subject's colour (teal for flow cytometry, sage for
+     genomics) with three words at most, animations a dark still, courses and seminars a slide.
+     Never the whole sheet: at this size it is only texture.
      A number follows the format only when there is more than one of something, or a length.
    - Blue is the path chooser, yellow is the next step, grey is the archive. Nothing else gets a band. */
 :root{color-scheme:only light} /* no browser should darken these pages; there is no dark version */
@@ -61,8 +64,8 @@ small{font-size:16px;font-weight:600}
 .goal input:checked+label{background:var(--cp-paper);color:var(--cp-title);width:calc(33% + 18px);padding-left:18px;margin-left:-18px;border-radius:6px 0 0 6px;border-color:transparent;text-decoration:none}
 .steps{position:absolute;left:33%;top:0;right:0;min-height:100%;display:none;gap:24px;padding:28px;background:var(--cp-paper);color:var(--cp-text);border-radius:0 6px 6px 6px;counter-reset:s;overflow-x:auto}
 .goal input:checked~.steps{display:flex}
-.steps li{counter-increment:s;flex:none;width:126px}
-.steps .wide{width:299px}
+.steps li{counter-increment:s;flex:none;width:160px}
+.steps .wide{width:213px}
 .steps img{width:100%;outline:1px solid #0000001f;outline-offset:-1px}
 .steps a{display:block;position:relative;padding-top:5px}
 .steps b{display:block;font:700 24px/1.05 var(--cp-display);color:var(--cp-title);margin:10px 0 4px}
@@ -174,8 +177,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:761px) and (max-width:1060px){
 .cards:has(>.tall:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 .cards:has(>.tall:only-child){display:block}
-.cards>.tall:only-child a{display:flex;gap:24px}
-.cards>.tall:only-child img{flex:none;width:31%}
+.cards>.tall:only-child a{display:flex;gap:24px;align-items:flex-start}
+.cards>.tall:only-child img{flex:none;width:38%}
 }
 @media (max-width:760px){
 body{font-size:17px}
@@ -192,7 +195,7 @@ body{font-size:17px}
 .goal label,.goal input:checked+label{font-size:25px;width:auto;min-height:54px;padding:8px 0;margin:0}
 .goal input:checked+label{background:none;color:var(--cp-yellow);border-color:var(--cp-line-on-dark)}
 .steps{position:static;min-height:0;margin:2px -18px 14px;padding:16px 18px 18px;gap:16px;border-radius:0;scroll-snap-type:x proximity;scroll-padding:18px}
-.steps li{scroll-snap-align:start;width:118px}.steps .wide{width:248px}
+.steps li{scroll-snap-align:start;width:144px}.steps .wide{width:192px}
 .steps b{font-size:22px}
 .jump .wrap{gap:22px}.jump a{padding:13px 0 10px}
 .sec{padding:40px 0 4px}
@@ -207,7 +210,7 @@ body{font-size:17px}
 .card b{font-size:23px}.card .txt span,.three .card .txt span{font-size:15px;line-height:1.35;margin-top:4px}.card small{font-size:14px;margin-top:4px}
 /* a sheet left alone at the end of a pair takes the whole row, words beside it */
 .cards:not(.rack)>.tall:last-child:nth-child(odd){width:100%}
-.cards:not(.rack)>.tall:last-child:nth-child(odd) a{display:flex;gap:14px}
+.cards:not(.rack)>.tall:last-child:nth-child(odd) a{display:flex;gap:14px;align-items:flex-start}
 .cards:not(.rack)>.tall:last-child:nth-child(odd) img{flex:none;width:calc(50% - 7px)}
 .cards:not(.rack)>.tall:last-child:nth-child(odd) .txt{padding-top:0}
 /* decks and recordings: picture beside the words; the lead keeps the full width */
@@ -218,7 +221,7 @@ body{font-size:17px}
 .solo a{display:block}
 .group{gap:14px}.group h3{font-size:30px}.group+.group{margin-top:30px;padding-top:18px}
 .rack,.rack.seven{flex-wrap:nowrap;gap:14px;overflow-x:auto;margin:0 -18px;padding:5px 18px 14px;scroll-snap-type:x proximity;scroll-padding:18px}
-.rack>.card{flex:none;width:40vw;max-width:170px;scroll-snap-align:start}
+.rack>.card{flex:none;width:43vw;max-width:190px;scroll-snap-align:start}
 .act b{font-size:38px}
 .cp-path{padding:14px 18px 0;font-size:16px}.bc{padding:16px 0 10px;font-size:16px}
 .top h1{font-size:42px}.top p{font-size:17px;margin-top:7px}.top small{font-size:16px;margin-top:6px}
